@@ -27,7 +27,7 @@ const getDeploymentRequests = async (req, res) => {
       SELECT ar.*, u.name AS requested_by_name, er.location, er.disaster_type
       FROM ApprovalRequests ar
       LEFT JOIN Users u ON ar.requested_by = u.user_id
-      LEFT JOIN EmergencyReports er ON ar.reference_id = er.report_id
+      LEFT JOIN EmergencyReports er ON ar.record_id = er.report_id
       WHERE ar.request_type = 'Deployment' AND ar.status = 'Pending'
       ORDER BY ar.created_at DESC
     `);
@@ -57,18 +57,18 @@ const getPendingApprovals = async (req, res) => {
 // POST /api/approvals
 const createApproval = async (req, res) => {
   try {
-    const { request_type, reference_id, request_note } = req.body;
+    const { request_type, record_id, request_note } = req.body;
     if (!request_type) return res.status(400).json({ message: 'Request type is required.' });
 
     const pool = await getPool();
     const result = await pool.request()
       .input('request_type', sql.VarChar, request_type)
       .input('requested_by', sql.Int, req.user.user_id)
-      .input('reference_id', sql.Int, reference_id)
+      .input('record_id', sql.Int, record_id)
       .input('request_note', sql.Text, request_note)
       .query(`
-        INSERT INTO ApprovalRequests (request_type, requested_by, reference_id, request_note)
-        VALUES (@request_type, @requested_by, @reference_id, @request_note);
+        INSERT INTO ApprovalRequests (request_type, requested_by, record_id, request_note)
+        VALUES (@request_type, @requested_by, @record_id, @request_note);
         SELECT * FROM ApprovalRequests WHERE req_id = SCOPE_IDENTITY();
       `);
     res.status(201).json(result.recordset[0]);
@@ -112,7 +112,7 @@ const approveRequest = async (req, res) => {
         const requestAssignment = new sql.Request(transaction);
         await requestAssignment
           .input('team_id', sql.Int, team_id)
-          .input('report_id', sql.Int, approval.reference_id)
+          .input('report_id', sql.Int, approval.record_id)
           .input('assigned_by', sql.Int, req.user.user_id)
           .query(`
             INSERT INTO TeamAssignments (team_id, report_id, assigned_by)
@@ -121,7 +121,7 @@ const approveRequest = async (req, res) => {
 
         const requestReport = new sql.Request(transaction);
         await requestReport
-          .input('report_id', sql.Int, approval.reference_id)
+          .input('report_id', sql.Int, approval.record_id)
           .query("UPDATE EmergencyReports SET status = 'Assigned', updated_at = GETDATE() WHERE report_id = @report_id");
       }
 
@@ -129,7 +129,7 @@ const approveRequest = async (req, res) => {
       if (approval.request_type === 'LargeExpense') {
         const getTxnReq = new sql.Request(transaction);
         const txnRes = await getTxnReq
-          .input('txn_id', sql.Int, approval.reference_id)
+          .input('txn_id', sql.Int, approval.record_id)
           .query("SELECT amount, disaster_id FROM Transactions WHERE txn_id = @txn_id");
           
         if (txnRes.recordset.length > 0) {
@@ -169,7 +169,7 @@ const approveRequest = async (req, res) => {
 
           const requestTxn = new sql.Request(transaction);
           await requestTxn
-            .input('txn_id', sql.Int, approval.reference_id)
+            .input('txn_id', sql.Int, approval.record_id)
             .query("UPDATE Transactions SET status = 'Approved' WHERE txn_id = @txn_id");
         }
       }
@@ -230,7 +230,7 @@ const rejectRequest = async (req, res) => {
       if (approval.request_type === 'LargeExpense') {
         const requestTxn = new sql.Request(transaction);
         await requestTxn
-          .input('txn_id', sql.Int, approval.reference_id)
+          .input('txn_id', sql.Int, approval.record_id)
           .query("UPDATE Transactions SET status = 'Rejected' WHERE txn_id = @txn_id");
       }
 

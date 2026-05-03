@@ -26,13 +26,13 @@ const getDashboard = async (req, res) => {
 const getAssignments = async (req, res) => {
   try {
     const pool = await getPool();
+    const userId = req.user.user_id;
 
     const result = await pool.request()
       .query(`
-        SELECT ta.assignment_id, ta.report_id, ta.status, ta.assigned_at, ta.completed_at,
-               er.location, er.disaster_type, er.severity, er.citizen_name
+        SELECT ta.*, er.location, er.disaster_type 
         FROM TeamAssignments ta
-        JOIN EmergencyReports er ON ta.report_id = er.report_id
+        INNER JOIN EmergencyReports er ON ta.report_id = er.report_id
         ORDER BY ta.assigned_at DESC
       `);
 
@@ -61,13 +61,16 @@ const updateAssignmentStatus = async (req, res) => {
         .input('status', sql.VarChar, status)
         .query('UPDATE TeamAssignments SET status = @status, completed_at = CASE WHEN @status = \'Completed\' THEN GETDATE() ELSE NULL END WHERE assignment_id = @id');
 
-      // If completed, update team availability
+      // If completed, update team availability AND report status
       if (status === 'Completed') {
         await transaction.request()
           .input('id', sql.Int, assignmentId)
           .query(`
             UPDATE RescueTeams SET status = 'Available' 
-            WHERE team_id = (SELECT team_id FROM TeamAssignments WHERE assignment_id = @id)
+            WHERE team_id = (SELECT team_id FROM TeamAssignments WHERE assignment_id = @id);
+            
+            UPDATE EmergencyReports SET status = 'Resolved', updated_at = GETDATE()
+            WHERE report_id = (SELECT report_id FROM TeamAssignments WHERE assignment_id = @id);
           `);
       }
 
@@ -169,7 +172,7 @@ const createResourceRequest = async (req, res) => {
       .input('justification', sql.VarChar, justification)
       .input('status', sql.VarChar, 'Pending')
       .query(`
-        INSERT INTO ApprovalRequests (request_type, requested_by, reference_id, status, request_note, created_at)
+        INSERT INTO ApprovalRequests (request_type, requested_by, record_id, status, request_note, created_at)
         VALUES ('ResourceRequest', @user_id, @report_id, @status, @justification, GETDATE());
         SELECT * FROM ApprovalRequests WHERE req_id = SCOPE_IDENTITY();
       `);
@@ -191,7 +194,7 @@ const getResourceRequests = async (req, res) => {
       .input('user_id', sql.Int, userId)
       .query(`
         SELECT ar.*, er.location FROM ApprovalRequests ar
-        LEFT JOIN EmergencyReports er ON ar.reference_id = er.report_id
+        LEFT JOIN EmergencyReports er ON ar.record_id = er.report_id
         WHERE ar.requested_by = @user_id AND ar.request_type = 'ResourceRequest'
         ORDER BY ar.created_at DESC
       `);

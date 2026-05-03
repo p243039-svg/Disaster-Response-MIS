@@ -62,11 +62,11 @@ const createTransaction = async (req, res) => {
         await request2
           .input('request_type', sql.VarChar, 'LargeExpense')
           .input('requested_by', sql.Int, req.user.user_id)
-          .input('reference_id', sql.Int, newTxn.txn_id)
+          .input('record_id', sql.Int, newTxn.txn_id)
           .input('request_note', sql.Text, `Large Expense: ${description} ($${amount})`)
           .query(`
-            INSERT INTO ApprovalRequests (request_type, requested_by, reference_id, request_note)
-            VALUES (@request_type, @requested_by, @reference_id, @request_note)
+            INSERT INTO ApprovalRequests (request_type, requested_by, record_id, request_note)
+            VALUES (@request_type, @requested_by, @record_id, @request_note)
           `);
       }
 

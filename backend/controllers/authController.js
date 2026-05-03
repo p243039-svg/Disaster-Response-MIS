@@ -343,7 +343,7 @@ const getAlerts = async (req, res) => {
     if (role === 'Admin') {
       // Admins see all new approval requests and critical audit logs
       queries.push(`
-        SELECT TOP 5 req_id, 'NEW REQUEST: ' + request_type + ' - ' + request_note AS message, created_at, 0 AS is_read, 'critical' as type
+        SELECT TOP 5 req_id, 'NEW REQUEST: ' + request_type + ' - ' + CAST(request_note AS VARCHAR(MAX)) AS message, created_at, 0 AS is_read, 'critical' as type
         FROM ApprovalRequests WHERE status = 'Pending'
       `);
       queries.push(`
@@ -353,7 +353,7 @@ const getAlerts = async (req, res) => {
     } else if (role === 'FinanceOfficer') {
       // Finance see their request status changes
       queries.push(`
-        SELECT TOP 5 req_id, 'APPROVAL UPDATE: Your ' + request_type + ' was ' + status AS message, responded_at AS created_at, 0 AS is_read, 
+        SELECT TOP 5 req_id, 'APPROVAL UPDATE: Your ' + request_type + ' was ' + status + ' - ' + CAST(request_note AS VARCHAR(MAX)) AS message, responded_at AS created_at, 0 AS is_read, 
                CASE WHEN status = 'Approved' THEN 'info' ELSE 'warning' END as type
         FROM ApprovalRequests WHERE requested_by = ${user_id} AND status != 'Pending'
       `);

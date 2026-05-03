@@ -14,14 +14,14 @@ const ResourceRequest = () => {
 
   const fetchData = async () => {
     try {
-      const [reqs, assigns] = await Promise.all([
-        API.get('/field/requests'),
-        API.get('/field/assignments')
-      ]);
-      setRequests(reqs.data);
-      setAssignments(assigns.data);
-    } catch (err) { console.error(err); }
-    finally { setLoading(false); }
+      // Load both independently so one failure doesn't block the other
+      API.get('/field/requests').then(res => setRequests(res.data)).catch(console.error);
+      API.get('/field/assignments').then(res => setAssignments(res.data)).catch(console.error);
+    } catch (err) { 
+      console.error(err); 
+    } finally { 
+      setLoading(false); 
+    }
   };
 
   const handleSubmit = async (e) => {
@@ -90,10 +90,11 @@ const ResourceRequest = () => {
                         >
                             <option value="">Select Target Mission</option>
                             {assignments.map(a => (
-                                <option key={a.report_id} value={a.report_id}>
+                                <option key={a.assignment_id} value={a.report_id}>
                                     ID #{a.report_id} - {a.location}
                                 </option>
                             ))}
+                            {assignments.length === 0 && <option disabled>No missions found</option>}
                         </select>
                     </div>
                     
