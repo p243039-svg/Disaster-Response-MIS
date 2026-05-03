@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Disaster Response MIS - Admin Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Public+Sans:wght@600;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary": "#000000",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "on-surface": "#1b1b1d",
+                    "on-tertiary": "#ffffff",
+                    "secondary-container": "#316bf3",
+                    "outline-variant": "#c6c6cd",
+                    "surface-container": "#f0edef",
+                    "error-container": "#ffdad6",
+                    "surface-variant": "#e4e2e4",
+                    "secondary": "#0051d5",
+                    "on-secondary-container": "#fefcff",
+                    "surface-dim": "#dcd9db",
+                    "on-surface-variant": "#45464d",
+                    "primary-container": "#131b2e",
+                    "outline": "#76777d",
+                    "on-tertiary-fixed": "#271901",
+                    "on-secondary-fixed": "#00174b",
+                    "on-primary-container": "#7c839b",
+                    "inverse-surface": "#303032",
+                    "on-error-container": "#93000a",
+                    "surface": "#fcf8fa",
+                    "on-error": "#ffffff",
+                    "inverse-on-surface": "#f3f0f2",
+                    "background": "#fcf8fa",
+                    "on-background": "#1b1b1d",
+                    "on-secondary": "#ffffff",
+                    "surface-bright": "#fcf8fa",
+                    "tertiary-container": "#271901",
+                    "inverse-primary": "#bec6e0",
+                    "on-tertiary-fixed-variant": "#574425",
+                    "primary": "#000000",
+                    "primary-fixed-dim": "#bec6e0",
+                    "on-primary-fixed-variant": "#3f465c",
+                    "surface-tint": "#565e74",
+                    "secondary-fixed": "#dbe1ff",
+                    "secondary-fixed-dim": "#b4c5ff",
+                    "surface-container-low": "#f6f3f5",
+                    "tertiary-fixed-dim": "#dec29a",
+                    "surface-container-highest": "#e4e2e4",
+                    "on-tertiary-container": "#98805d",
+                    "on-secondary-fixed-variant": "#003ea8",
+                    "primary-fixed": "#dae2fd",
+                    "tertiary-fixed": "#fcdeb5",
+                    "on-primary-fixed": "#131b2e",
+                    "surface-container-high": "#eae7e9"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "grid-columns": "12",
+                    "lg": "24px",
+                    "sm": "8px",
+                    "margin": "24px",
+                    "xl": "32px",
+                    "gutter": "16px",
+                    "base": "4px",
+                    "xs": "4px",
+                    "md": "16px"
+            },
+            "fontFamily": {
+                    "status-badge": ["Public Sans"],
+                    "body-base": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "data-label": ["Public Sans"]
+            },
+            "fontSize": {
+                    "status-badge": ["11px", {"lineHeight": "12px", "fontWeight": "700"}],
+                    "body-base": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "display-lg": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "data-label": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 16px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface">
+<!-- NavigationDrawer -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-slate-50 border-r border-slate-200 z-50 flex flex-col py-4 space-y-2">
+<div class="px-6 mb-8">
+<span class="text-lg font-black text-slate-900 tracking-tight">Disaster Response MIS</span>
+</div>
+<div class="px-4 mb-6 flex items-center space-x-3">
+<img alt="Authorized Personnel" class="w-10 h-10 rounded-full bg-slate-200" data-alt="Professional studio portrait of a system administrator in a high-tech operations center background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAsWE3AXW8m_oukBGIkfRzcAPneFi553XE675QVupn8OgzBGCpY6Iar0GCUi1hqAT1DFVRu8EL9luGk_ge3Go1gPVR6gnYd4Noi3NUAB_ikUmfRIs0nKQnsQtQrknx2e7iC1cBT_l-32BnPFsjmHepGFbvWftjUUJobty4GWdP3-67mzfZNosxZktVAWbE6aArNY_ePe8Y9KWz5TFmsX7KPoV3BrOgEHRbWweDn-Ua4TstJSqXCA66qBnH1gi5STW2fIKRW5r4vvReK"/>
+<div>
+<p class="text-[13px] font-semibold text-slate-900 leading-tight">System Operator</p>
+<p class="text-[11px] text-slate-500 uppercase tracking-wider font-bold">Role: Admin</p>
+</div>
+</div>
+<nav class="flex-1 px-3 space-y-1">
+<a class="flex items-center px-3 py-2 text-blue-700 bg-blue-50/50 border-r-4 border-blue-700 transition-all duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined mr-3">dashboard</span>
+<span class="font-sans text-[13px] font-semibold uppercase tracking-wider">Dashboard</span>
+</a>
+<a class="flex items-center px-3 py-2 text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-all duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined mr-3">emergency</span>
+<span class="font-sans text-[13px] font-semibold uppercase tracking-wider">Incidents</span>
+</a>
+<a class="flex items-center px-3 py-2 text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-all duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined mr-3">engineering</span>
+<span class="font-sans text-[13px] font-semibold uppercase tracking-wider">Field Operations</span>
+</a>
+<a class="flex items-center px-3 py-2 text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-all duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined mr-3">inventory_2</span>
+<span class="font-sans text-[13px] font-semibold uppercase tracking-wider">Inventory</span>
+</a>
+<a class="flex items-center px-3 py-2 text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-all duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined mr-3">payments</span>
+<span class="font-sans text-[13px] font-semibold uppercase tracking-wider">Finance</span>
+</a>
+<a class="flex items-center px-3 py-2 text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-all duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined mr-3">history_edu</span>
+<span class="font-sans text-[13px] font-semibold uppercase tracking-wider">Audit Logs</span>
+</a>
+</nav>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-64 flex flex-col min-h-screen">
+<!-- TopAppBar -->
+<header class="bg-white text-slate-900 font-sans antialiased text-sm font-medium border-b border-slate-200 sticky top-0 z-40 flex justify-between items-center w-full px-6 py-3">
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined cursor-pointer active:opacity-80">menu</button>
+<h1 class="text-xl font-bold text-slate-900 tracking-tight">Disaster Response MIS</h1>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden md:flex gap-4">
+<span class="text-blue-600 font-semibold cursor-pointer">Dashboard</span>
+<span class="text-slate-500 hover:bg-slate-50 transition-colors cursor-pointer px-2 py-0.5 rounded">Reports</span>
+<span class="text-slate-500 hover:bg-slate-50 transition-colors cursor-pointer px-2 py-0.5 rounded">Settings</span>
+</div>
+<img alt="User profile avatar" class="w-8 h-8 rounded-full border border-slate-200 cursor-pointer" data-alt="Circular avatar image of a professional male in his 40s with a neutral, authoritative expression" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAcPkF-HuoWa4SJuAE3HqaHa-di5S6NOjZta4Y_KT7azEBclL2gN_9ZvqbUpmSWcoVeI1fHc22B_C7vpiAvizfyO_jyCm2UCtKv90vcdMur4xqi0C4iHxnZTlbSbKQNnNee-D9Sxz_8oSbzYN3McqvmEeNMWSSC-YWB8JLqRkvzbZLRIE-bekBJuOGfPQpbkLUl2kYCrqCZhWPZ9udjUttBk5Nl83MKUkSm14PXcspAsVUA0DplS72L6y2TSCWd1R7BI_bHWdVLjSiE"/>
+</div>
+</header>
+<!-- Dashboard Content -->
+<div class="p-6 space-y-6">
+<!-- Page Header -->
+<div class="flex justify-between items-end">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">System Overview</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Real-time status of emergency infrastructure and personnel.</p>
+</div>
+<div class="flex gap-2">
+<button class="px-4 py-2 bg-secondary text-on-primary font-body-sm text-body-sm rounded flex items-center gap-2 hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-[18px]">person_add</span>
+                        Add New User
+                    </button>
+<button class="px-4 py-2 border border-outline text-on-surface font-body-sm text-body-sm rounded flex items-center gap-2 hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[18px]">settings</span>
+                        Role Settings
+                    </button>
+</div>
+</div>
+<!-- KPI Cards - Bento Grid Layout -->
+<div class="bento-grid">
+<!-- KPI 1 -->
+<div class="col-span-12 md:col-span-4 bg-surface-container-lowest border border-outline-variant p-lg flex flex-col relative overflow-hidden group">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-error"></div>
+<span class="font-data-label text-data-label text-on-surface-variant uppercase">Active Incidents</span>
+<div class="flex items-baseline gap-2 mt-2">
+<span class="font-display-lg text-display-lg text-on-surface">12</span>
+<span class="font-status-badge text-status-badge text-error bg-error-container px-2 py-0.5 rounded uppercase">Critical</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2">+2 in last 30 mins</p>
+<span class="material-symbols-outlined absolute right-4 top-4 text-slate-200 text-4xl group-hover:text-error/10 transition-colors">emergency</span>
+</div>
+<!-- KPI 2 -->
+<div class="col-span-12 md:col-span-4 bg-surface-container-lowest border border-outline-variant p-lg flex flex-col relative overflow-hidden group">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-secondary"></div>
+<span class="font-data-label text-data-label text-on-surface-variant uppercase">Total Users</span>
+<div class="flex items-baseline gap-2 mt-2">
+<span class="font-display-lg text-display-lg text-on-surface">1,248</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2">84 currently online</p>
+<span class="material-symbols-outlined absolute right-4 top-4 text-slate-200 text-4xl group-hover:text-secondary/10 transition-colors">group</span>
+</div>
+<!-- KPI 3 -->
+<div class="col-span-12 md:col-span-4 bg-surface-container-lowest border border-outline-variant p-lg flex flex-col relative overflow-hidden group">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-emerald-500"></div>
+<span class="font-data-label text-data-label text-on-surface-variant uppercase">System Health</span>
+<div class="flex items-baseline gap-2 mt-2">
+<span class="font-display-lg text-display-lg text-on-surface">99.9%</span>
+<span class="font-status-badge text-status-badge text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded uppercase">Stable</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2">All clusters operational</p>
+<span class="material-symbols-outlined absolute right-4 top-4 text-slate-200 text-4xl group-hover:text-emerald-500/10 transition-colors">cloud_done</span>
+</div>
+<!-- Recent Audit Logs - Asymmetric Left -->
+<div class="col-span-12 lg:col-span-8 bg-surface-container-lowest border border-outline-variant flex flex-col">
+<div class="p-md border-b border-outline-variant flex justify-between items-center">
+<h3 class="font-headline-md text-[18px] text-on-surface">Recent Audit Logs</h3>
+<a class="text-blue-600 font-data-label text-data-label uppercase hover:underline" href="#">View All Logs</a>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-slate-50">
+<th class="px-md py-3 font-data-label text-data-label text-on-surface-variant uppercase border-b border-outline-variant">Timestamp</th>
+<th class="px-md py-3 font-data-label text-data-label text-on-surface-variant uppercase border-b border-outline-variant">Action</th>
+<th class="px-md py-3 font-data-label text-data-label text-on-surface-variant uppercase border-b border-outline-variant">User</th>
+<th class="px-md py-3 font-data-label text-data-label text-on-surface-variant uppercase border-b border-outline-variant">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-slate-50 transition-colors cursor-default">
+<td class="px-md py-3 font-body-sm text-body-sm">Oct 24, 14:22:10</td>
+<td class="px-md py-3 font-body-sm text-body-sm font-semibold">User Created</td>
+<td class="px-md py-3 font-body-sm text-body-sm">admin_jane_doe</td>
+<td class="px-md py-3">
+<span class="font-status-badge text-status-badge text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded uppercase">Resolved</span>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 transition-colors cursor-default">
+<td class="px-md py-3 font-body-sm text-body-sm">Oct 24, 14:15:45</td>
+<td class="px-md py-3 font-body-sm text-body-sm font-semibold">Role Updated</td>
+<td class="px-md py-3 font-body-sm text-body-sm">sys_commander</td>
+<td class="px-md py-3">
+<span class="font-status-badge text-status-badge text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded uppercase">Resolved</span>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 transition-colors cursor-default">
+<td class="px-md py-3 font-body-sm text-body-sm">Oct 24, 13:50:12</td>
+<td class="px-md py-3 font-body-sm text-body-sm font-semibold">Inventory Audit</td>
+<td class="px-md py-3 font-body-sm text-body-sm">logistics_mgr</td>
+<td class="px-md py-3">
+<span class="font-status-badge text-status-badge text-blue-700 bg-blue-100 px-2 py-0.5 rounded uppercase">Assigned</span>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 transition-colors cursor-default">
+<td class="px-md py-3 font-body-sm text-body-sm">Oct 24, 12:33:04</td>
+<td class="px-md py-3 font-body-sm text-body-sm font-semibold">Emergency Escalation</td>
+<td class="px-md py-3 font-body-sm text-body-sm">dispatcher_04</td>
+<td class="px-md py-3">
+<span class="font-status-badge text-status-badge text-amber-700 bg-amber-100 px-2 py-0.5 rounded uppercase">Pending</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Quick Actions / User Management - Asymmetric Right -->
+<div class="col-span-12 lg:col-span-4 space-y-4">
+<div class="bg-surface-container-lowest border border-outline-variant p-md">
+<h3 class="font-headline-md text-[18px] text-on-surface mb-4">Quick Personnel Actions</h3>
+<div class="space-y-3">
+<div class="flex items-center justify-between p-3 bg-slate-50 rounded group hover:bg-slate-100 transition-colors cursor-pointer">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-slate-500">manage_accounts</span>
+<div>
+<p class="font-body-sm text-body-sm font-semibold text-on-surface">Manage Permissions</p>
+<p class="text-[12px] text-on-surface-variant">Update field agent access</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-slate-400 group-hover:translate-x-1 transition-transform">chevron_right</span>
+</div>
+<div class="flex items-center justify-between p-3 bg-slate-50 rounded group hover:bg-slate-100 transition-colors cursor-pointer">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-slate-500">lock_reset</span>
+<div>
+<p class="font-body-sm text-body-sm font-semibold text-on-surface">Reset Credentials</p>
+<p class="text-[12px] text-on-surface-variant">Batch reset 2FA tokens</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-slate-400 group-hover:translate-x-1 transition-transform">chevron_right</span>
+</div>
+<div class="flex items-center justify-between p-3 bg-slate-50 rounded group hover:bg-slate-100 transition-colors cursor-pointer">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-slate-500">assignment_ind</span>
+<div>
+<p class="font-body-sm text-body-sm font-semibold text-on-surface">Bulk Import</p>
+<p class="text-[12px] text-on-surface-variant">Import CSV of responders</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-slate-400 group-hover:translate-x-1 transition-transform">chevron_right</span>
+</div>
+</div>
+</div>
+<!-- System Resource Status Card -->
+<div class="bg-primary-container p-md relative overflow-hidden">
+<div class="relative z-10">
+<h3 class="font-headline-md text-[18px] text-on-primary-container mb-1">Server Capacity</h3>
+<p class="font-body-sm text-body-sm text-on-primary-container opacity-80 mb-4">High usage in Region A</p>
+<div class="w-full bg-slate-700 h-2 rounded-full overflow-hidden">
+<div class="bg-blue-400 h-full w-[78%]"></div>
+</div>
+<div class="flex justify-between mt-2">
+<span class="text-[11px] font-bold text-on-primary-container">78% UTILIZED</span>
+<span class="text-[11px] font-bold text-on-primary-container">1.2 TB REMAINING</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Decorative Map Area -->
+<div class="w-full h-48 bg-slate-200 border border-outline-variant relative overflow-hidden group">
+<img alt="Operational Map" class="w-full h-full object-cover grayscale opacity-50 group-hover:grayscale-0 transition-all duration-700" data-alt="Dark themed tactical map with neon pulse markers representing global disaster response centers in high contrast" data-location="Global" src="https://lh3.googleusercontent.com/aida-public/AB6AXuADFW6MUAZW5cTclNQD3of5zGkD5iNRpwf3epLJ0ib9vlnwIT86EcrUcbkLQtovoo71neGuTohKx4L8A_QwjjNAS-gSgDxnMOSorVo6-SldIEwmjOPhrdv5DXL6OzDFmAA4kH-Bi8sfw7UnT9z4ZJ1f-q4JWwfQC9Y48-cEROL4Z0ZLWfads6vHe5A9Psu28bm4G17Zpxvf1OBC1P0QigNsPMSVkD7o73M1ZVlXUUWt4vJsRwyDvnvHgE0buSAUuqUjlm2PPYZjw-AP"/>
+<div class="absolute inset-0 bg-gradient-to-t from-slate-900/40 to-transparent"></div>
+<div class="absolute bottom-4 left-6 flex items-center gap-4">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+<span class="font-data-label text-[10px] text-white uppercase tracking-widest">Active Hubs</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+<span class="font-data-label text-[10px] text-white uppercase tracking-widest">Alert Zones</span>
+</div>
+</div>
+</div>
+</div>
+<!-- BottomNavBar (Mobile only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full flex justify-around items-center bg-white border-t border-slate-200 px-2 py-3 shadow-[0_-4px_12px_rgba(0,0,0,0.05)] z-50">
+<a class="flex flex-col items-center justify-center text-blue-700" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="text-[10px] font-bold Inter uppercase mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400" href="#">
+<span class="material-symbols-outlined">notifications_active</span>
+<span class="text-[10px] font-bold Inter uppercase mt-1">Alerts</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400" href="#">
+<span class="material-symbols-outlined">assignment</span>
+<span class="text-[10px] font-bold Inter uppercase mt-1">Tasks</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400" href="#">
+<span class="material-symbols-outlined">account_circle</span>
+<span class="text-[10px] font-bold Inter uppercase mt-1">Profile</span>
+</a>
+</nav>
+</main>
+</body></html>

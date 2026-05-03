@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Public+Sans:wght@600;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary": "#000000",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "on-surface": "#1b1b1d",
+                    "on-tertiary": "#ffffff",
+                    "secondary-container": "#316bf3",
+                    "outline-variant": "#c6c6cd",
+                    "surface-container": "#f0edef",
+                    "error-container": "#ffdad6",
+                    "surface-variant": "#e4e2e4",
+                    "secondary": "#0051d5",
+                    "on-secondary-container": "#fefcff",
+                    "surface-dim": "#dcd9db",
+                    "on-surface-variant": "#45464d",
+                    "primary-container": "#131b2e",
+                    "outline": "#76777d",
+                    "on-tertiary-fixed": "#271901",
+                    "on-secondary-fixed": "#00174b",
+                    "on-primary-container": "#7c839b",
+                    "inverse-surface": "#303032",
+                    "on-error-container": "#93000a",
+                    "surface": "#fcf8fa",
+                    "on-error": "#ffffff",
+                    "inverse-on-surface": "#f3f0f2",
+                    "background": "#fcf8fa",
+                    "on-background": "#1b1b1d",
+                    "on-secondary": "#ffffff",
+                    "surface-bright": "#fcf8fa",
+                    "tertiary-container": "#271901",
+                    "inverse-primary": "#bec6e0",
+                    "on-tertiary-fixed-variant": "#574425",
+                    "primary": "#000000",
+                    "primary-fixed-dim": "#bec6e0",
+                    "on-primary-fixed-variant": "#3f465c",
+                    "surface-tint": "#565e74",
+                    "secondary-fixed": "#dbe1ff",
+                    "secondary-fixed-dim": "#b4c5ff",
+                    "surface-container-low": "#f6f3f5",
+                    "tertiary-fixed-dim": "#dec29a",
+                    "surface-container-highest": "#e4e2e4",
+                    "on-tertiary-container": "#98805d",
+                    "on-secondary-fixed-variant": "#003ea8",
+                    "primary-fixed": "#dae2fd",
+                    "tertiary-fixed": "#fcdeb5",
+                    "on-primary-fixed": "#131b2e",
+                    "surface-container-high": "#eae7e9"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "grid-columns": "12",
+                    "lg": "24px",
+                    "sm": "8px",
+                    "margin": "24px",
+                    "xl": "32px",
+                    "gutter": "16px",
+                    "base": "4px",
+                    "xs": "4px",
+                    "md": "16px"
+            },
+            "fontFamily": {
+                    "status-badge": ["Public Sans"],
+                    "body-base": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "data-label": ["Public Sans"]
+            },
+            "fontSize": {
+                    "status-badge": ["11px", {"lineHeight": "12px", "fontWeight": "700"}],
+                    "body-base": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "display-lg": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "data-label": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background">
+<!-- NavigationDrawer -->
+<aside class="hidden md:flex h-screen w-64 fixed left-0 top-0 bg-slate-50 border-r border-slate-200 flex-col py-4 space-y-2 z-50">
+<div class="px-6 mb-8 flex flex-col items-start">
+<span class="text-lg font-black text-slate-900 tracking-tight">Disaster Response</span>
+<div class="mt-6 flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-slate-200 overflow-hidden">
+<img alt="Authorized Personnel" data-alt="professional headshot of a mature government administrator in a suit, clean studio lighting, corporate style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQVoQJobcIup2JeAQg2Nk78S_WN1wgX5L3JinmnTltHGrFDy2BOtPMqmFmSjRZcYSBC54-0il_-n3aO1p7h46mbJsVNCbQKj4gVkBA0i__X3FBpPXehs6ER6M-SfZKzhDNfY719J3sd0go3R9Q4ZCAlU0fw9JRidL8nj-YPOn0Y3jL8zuYNHHVwOoe1C9fNGkc7buSEbXfnz973yxWpL3MZHossdSu_VLf5epe-QPRhh5uKGh5t0D7zEiqlKck23NYdLJgvwZs3hiG"/>
+</div>
+<div>
+<p class="font-sans text-[13px] font-semibold uppercase tracking-wider text-blue-700">System Operator</p>
+<p class="text-[10px] text-slate-500 font-bold uppercase">Role: Admin</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center px-6 py-3 text-slate-600 hover:bg-slate-100 transition-all duration-150 ease-in-out font-sans text-[13px] font-semibold uppercase tracking-wider" href="#">
+<span class="material-symbols-outlined mr-3">dashboard</span> Dashboard
+            </a>
+<a class="flex items-center px-6 py-3 text-slate-600 hover:bg-slate-100 transition-all duration-150 ease-in-out font-sans text-[13px] font-semibold uppercase tracking-wider" href="#">
+<span class="material-symbols-outlined mr-3">emergency</span> Incidents
+            </a>
+<a class="flex items-center px-6 py-3 text-slate-600 hover:bg-slate-100 transition-all duration-150 ease-in-out font-sans text-[13px] font-semibold uppercase tracking-wider" href="#">
+<span class="material-symbols-outlined mr-3">engineering</span> Field Operations
+            </a>
+<a class="flex items-center px-6 py-3 text-blue-700 bg-blue-50/50 border-r-4 border-blue-700 transition-all duration-150 ease-in-out font-sans text-[13px] font-semibold uppercase tracking-wider" href="#">
+<span class="material-symbols-outlined mr-3">inventory_2</span> Inventory
+            </a>
+<a class="flex items-center px-6 py-3 text-slate-600 hover:bg-slate-100 transition-all duration-150 ease-in-out font-sans text-[13px] font-semibold uppercase tracking-wider" href="#">
+<span class="material-symbols-outlined mr-3">payments</span> Finance
+            </a>
+<a class="flex items-center px-6 py-3 text-slate-600 hover:bg-slate-100 transition-all duration-150 ease-in-out font-sans text-[13px] font-semibold uppercase tracking-wider" href="#">
+<span class="material-symbols-outlined mr-3">history_edu</span> Audit Logs
+            </a>
+</nav>
+</aside>
+<!-- Main Content Area -->
+<main class="md:ml-64 min-h-screen pb-20 md:pb-0">
+<!-- TopAppBar -->
+<header class="bg-white border-b border-slate-200 docked full-width top-0 z-40 flex justify-between items-center w-full px-6 py-3">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-slate-900 cursor-pointer active:opacity-80 md:hidden">menu</span>
+<h1 class="text-xl font-bold text-slate-900 tracking-tight">Disaster Response MIS</h1>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex gap-6 mr-4">
+<span class="text-blue-600 font-semibold cursor-pointer text-sm">Inventory Management</span>
+<span class="text-slate-500 hover:text-blue-600 transition-colors cursor-pointer text-sm">Stock Alerts</span>
+</div>
+<div class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center cursor-pointer active:opacity-80">
+<span class="material-symbols-outlined text-slate-600 text-xl">account_circle</span>
+</div>
+</div>
+</header>
+<!-- Canvas -->
+<div class="p-6 md:p-8 space-y-8">
+<!-- Header & Global Filter -->
+<section class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Warehouse &amp; Resource Management</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Real-time inventory levels across central and regional hubs.</p>
+</div>
+<div class="flex items-center gap-2 bg-white border border-slate-200 rounded-lg px-3 py-2 w-full md:w-80 shadow-sm">
+<span class="material-symbols-outlined text-slate-400">search</span>
+<input class="border-none focus:ring-0 bg-transparent text-sm w-full p-0 text-on-surface" placeholder="Search warehouses or supplies..." type="text"/>
+<span class="material-symbols-outlined text-slate-400 cursor-pointer">filter_list</span>
+</div>
+</section>
+<!-- KPI Bento Grid -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<!-- Water -->
+<div class="bg-surface-container-lowest border border-outline-variant p-md flex flex-col shadow-sm relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-secondary"></div>
+<div class="flex justify-between items-start mb-sm">
+<span class="font-data-label text-data-label uppercase text-on-surface-variant">Water Supplies</span>
+<span class="material-symbols-outlined text-secondary">water_drop</span>
+</div>
+<div class="font-display-lg text-display-lg text-on-surface">142.5k</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Liters (85% Capacity)</p>
+</div>
+<!-- Food -->
+<div class="bg-surface-container-lowest border border-outline-variant p-md flex flex-col shadow-sm relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-secondary"></div>
+<div class="flex justify-between items-start mb-sm">
+<span class="font-data-label text-data-label uppercase text-on-surface-variant">Food Rations</span>
+<span class="material-symbols-outlined text-secondary">set_meal</span>
+</div>
+<div class="font-display-lg text-display-lg text-on-surface">28.4k</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Units (62% Capacity)</p>
+</div>
+<!-- Medicine (Low Stock) -->
+<div class="bg-error-container border border-error p-md flex flex-col shadow-sm relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-error"></div>
+<div class="flex justify-between items-start mb-sm">
+<span class="font-data-label text-data-label uppercase text-on-error-container">Medical Kits</span>
+<span class="material-symbols-outlined text-error" data-weight="fill">warning</span>
+</div>
+<div class="font-display-lg text-display-lg text-on-error-container">1.2k</div>
+<p class="font-body-sm text-body-sm text-on-error-container mt-1 font-bold">CRITICAL: Below 15% Threshold</p>
+</div>
+<!-- Shelter -->
+<div class="bg-surface-container-lowest border border-outline-variant p-md flex flex-col shadow-sm relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-secondary"></div>
+<div class="flex justify-between items-start mb-sm">
+<span class="font-data-label text-data-label uppercase text-on-surface-variant">Emergency Shelter</span>
+<span class="material-symbols-outlined text-secondary">holiday_village</span>
+</div>
+<div class="font-display-lg text-display-lg text-on-surface">4.8k</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Tents/Kits (44% Capacity)</p>
+</div>
+</section>
+<!-- Main Layout: Requests vs Warehouse List -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Pending Allocation Requests -->
+<section class="lg:col-span-1 space-y-4">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-md text-body-base font-bold uppercase tracking-wide flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface">assignment_late</span>
+                            Pending Requests
+                        </h3>
+<span class="bg-error text-white px-2 py-0.5 rounded-full text-[10px] font-bold">12 ACTIONABLE</span>
+</div>
+<div class="space-y-3">
+<!-- Request Card 1 -->
+<div class="bg-white border border-slate-200 p-4 rounded-lg shadow-sm hover:border-blue-300 transition-colors cursor-pointer">
+<div class="flex justify-between items-start mb-2">
+<span class="font-status-badge text-status-badge bg-amber-100 text-amber-800 px-2 py-1 rounded">PENDING APPROVAL</span>
+<span class="text-[10px] text-slate-400 font-bold">#REQ-8821</span>
+</div>
+<h4 class="font-body-base font-bold text-slate-900">Regional Camp "Delta"</h4>
+<p class="text-xs text-slate-500 mb-4">Requesting: 500 Food Units, 200 Medical Kits</p>
+<div class="flex gap-2">
+<button class="flex-1 bg-secondary text-white text-[11px] font-bold py-2 rounded uppercase tracking-wider">Approve</button>
+<button class="px-3 border border-slate-200 text-slate-600 text-[11px] font-bold py-2 rounded uppercase tracking-wider">Details</button>
+</div>
+</div>
+<!-- Request Card 2 -->
+<div class="bg-white border border-slate-200 p-4 rounded-lg shadow-sm hover:border-blue-300 transition-colors cursor-pointer">
+<div class="flex justify-between items-start mb-2">
+<span class="font-status-badge text-status-badge bg-amber-100 text-amber-800 px-2 py-1 rounded">PENDING APPROVAL</span>
+<span class="text-[10px] text-slate-400 font-bold">#REQ-8824</span>
+</div>
+<h4 class="font-body-base font-bold text-slate-900">Mobile Unit Zeta</h4>
+<p class="text-xs text-slate-500 mb-4">Requesting: 1,000L Potable Water</p>
+<div class="flex gap-2">
+<button class="flex-1 bg-secondary text-white text-[11px] font-bold py-2 rounded uppercase tracking-wider">Approve</button>
+<button class="px-3 border border-slate-200 text-slate-600 text-[11px] font-bold py-2 rounded uppercase tracking-wider">Details</button>
+</div>
+</div>
+<!-- Request Card 3 -->
+<div class="bg-white border border-slate-200 p-4 rounded-lg shadow-sm hover:border-blue-300 transition-colors cursor-pointer opacity-80">
+<div class="flex justify-between items-start mb-2">
+<span class="font-status-badge text-status-badge bg-slate-100 text-slate-600 px-2 py-1 rounded">ON HOLD</span>
+<span class="text-[10px] text-slate-400 font-bold">#REQ-8819</span>
+</div>
+<h4 class="font-body-base font-bold text-slate-900">Community Center 04</h4>
+<p class="text-xs text-slate-500 mb-4">Requesting: 50 All-Weather Tents</p>
+<div class="flex gap-2">
+<button class="w-full border border-slate-200 text-slate-600 text-[11px] font-bold py-2 rounded uppercase tracking-wider">Review Conflict</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Warehouse Inventory List -->
+<section class="lg:col-span-2 space-y-4">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-md text-body-base font-bold uppercase tracking-wide">Warehouse Availability</h3>
+<div class="flex gap-2">
+<button class="bg-white border border-slate-200 text-slate-700 px-3 py-1.5 rounded text-xs font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">download</span> Export Data
+                            </button>
+</div>
+</div>
+<div class="bg-white border border-slate-200 rounded-lg overflow-hidden shadow-sm">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-slate-50 border-b border-slate-200">
+<th class="px-4 py-3 font-data-label text-data-label uppercase text-slate-500">Warehouse Site</th>
+<th class="px-4 py-3 font-data-label text-data-label uppercase text-slate-500">Location</th>
+<th class="px-4 py-3 font-data-label text-data-label uppercase text-slate-500 text-right">Capacity</th>
+<th class="px-4 py-3 font-data-label text-data-label uppercase text-slate-500">Status</th>
+<th class="px-4 py-3 font-data-label text-data-label uppercase text-slate-500">Critical Item</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100">
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-4 py-4">
+<p class="font-body-base font-bold text-slate-900">Hub Alpha (Main)</p>
+<p class="text-[10px] text-slate-400">ID: WH-001</p>
+</td>
+<td class="px-4 py-4 text-sm text-slate-600">Central Metro District</td>
+<td class="px-4 py-4 text-right">
+<div class="w-full bg-slate-100 h-1.5 rounded-full mt-2">
+<div class="bg-secondary h-1.5 rounded-full w-[92%]"></div>
+</div>
+<span class="text-[10px] font-bold text-slate-500">92%</span>
+</td>
+<td class="px-4 py-4">
+<span class="font-status-badge text-status-badge bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded">STABLE</span>
+</td>
+<td class="px-4 py-4 text-sm font-medium text-slate-400">—</td>
+</tr>
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-4 py-4">
+<p class="font-body-base font-bold text-slate-900">East Supply Depot</p>
+<p class="text-[10px] text-slate-400">ID: WH-005</p>
+</td>
+<td class="px-4 py-4 text-sm text-slate-600">Coastal Sector B</td>
+<td class="px-4 py-4 text-right">
+<div class="w-full bg-slate-100 h-1.5 rounded-full mt-2">
+<div class="bg-amber-500 h-1.5 rounded-full w-[45%]"></div>
+</div>
+<span class="text-[10px] font-bold text-slate-500">45%</span>
+</td>
+<td class="px-4 py-4">
+<span class="font-status-badge text-status-badge bg-amber-100 text-amber-800 px-2 py-0.5 rounded">MONITOR</span>
+</td>
+<td class="px-4 py-4 text-sm font-bold text-error">Water Low (12%)</td>
+</tr>
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-4 py-4">
+<p class="font-body-base font-bold text-slate-900">Rapid Response Unit 2</p>
+<p class="text-[10px] text-slate-400">ID: RR-02</p>
+</td>
+<td class="px-4 py-4 text-sm text-slate-600">Mobile (Active Site)</td>
+<td class="px-4 py-4 text-right">
+<div class="w-full bg-slate-100 h-1.5 rounded-full mt-2">
+<div class="bg-error h-1.5 rounded-full w-[14%]"></div>
+</div>
+<span class="text-[10px] font-bold text-slate-500">14%</span>
+</td>
+<td class="px-4 py-4">
+<span class="font-status-badge text-status-badge bg-error-container text-error px-2 py-0.5 rounded">CRITICAL</span>
+</td>
+<td class="px-4 py-4 text-sm font-bold text-error">All Supplies Critical</td>
+</tr>
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-4 py-4">
+<p class="font-body-base font-bold text-slate-900">Northern Storage Hub</p>
+<p class="text-[10px] text-slate-400">ID: WH-009</p>
+</td>
+<td class="px-4 py-4 text-sm text-slate-600">Alpine Industrial Park</td>
+<td class="px-4 py-4 text-right">
+<div class="w-full bg-slate-100 h-1.5 rounded-full mt-2">
+<div class="bg-secondary h-1.5 rounded-full w-[68%]"></div>
+</div>
+<span class="text-[10px] font-bold text-slate-500">68%</span>
+</td>
+<td class="px-4 py-4">
+<span class="font-status-badge text-status-badge bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded">STABLE</span>
+</td>
+<td class="px-4 py-4 text-sm font-medium text-slate-400">—</td>
+</tr>
+</tbody>
+</table>
+<div class="p-4 border-t border-slate-100 bg-slate-50 flex justify-between items-center">
+<p class="text-[10px] font-bold uppercase text-slate-400 tracking-wider">Showing 4 of 28 Warehouses</p>
+<div class="flex gap-2">
+<button class="w-8 h-8 rounded border border-slate-200 flex items-center justify-center text-slate-400 cursor-not-allowed">
+<span class="material-symbols-outlined text-sm">chevron_left</span>
+</button>
+<button class="w-8 h-8 rounded border border-slate-200 flex items-center justify-center text-slate-600 bg-white shadow-sm">
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Visual Summary Graphic Area -->
+<div class="bg-slate-900 rounded-xl p-6 relative overflow-hidden h-48 flex items-end">
+<img alt="warehouse logistics" class="absolute inset-0 w-full h-full object-cover opacity-30 mix-blend-overlay" data-alt="high-tech warehouse with rows of shelving, blue atmospheric lighting, motion blur of logistics activity" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-bwckDzfDCOCmfossEXyG-YnXw6FUBY4WMHsg9kvbvy4YllyuPNfwnfSfJj1caxi33KRFQYsJh_0ujG61Obx2Fan7VhqS3SWib0JdWCIxULYoqvDnpnsMptSzHqPXvQiR27l-RES_netgBs91E4D8JMT4_1BuJGEKBSryIuWHwGw022uLcpaOsGvmVUoQQamiHsVS4eaI3mXSTMIfXgqPx8TN0UiCS_6xR8ZLMQQ0Azb_1P1k8pCdSBcSI0S8BtHKV0Vauk99CUEb"/>
+<div class="relative z-10 w-full flex justify-between items-end">
+<div>
+<h4 class="text-white font-bold text-lg">Inventory Pipeline Velocity</h4>
+<p class="text-slate-400 text-xs">Projected stock depletion rates for next 48 hours based on field requests.</p>
+</div>
+<div class="flex gap-4">
+<div class="text-right">
+<p class="text-[10px] text-slate-400 uppercase font-bold">Inbound</p>
+<p class="text-emerald-400 font-bold text-lg">+12.5k</p>
+</div>
+<div class="text-right">
+<p class="text-[10px] text-slate-400 uppercase font-bold">Outbound</p>
+<p class="text-error font-bold text-lg">-18.2k</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full flex justify-around items-center bg-white border-t border-slate-200 px-2 py-3 z-50 shadow-[0_-4px_12px_rgba(0,0,0,0.05)]">
+<div class="flex flex-col items-center justify-center text-slate-400">
+<span class="material-symbols-outlined">home</span>
+<span class="text-[10px] font-bold uppercase Inter">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400">
+<span class="material-symbols-outlined">notifications_active</span>
+<span class="text-[10px] font-bold uppercase Inter">Alerts</span>
+</div>
+<div class="flex flex-col items-center justify-center text-blue-700">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="text-[10px] font-bold uppercase Inter">Stock</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400">
+<span class="material-symbols-outlined">account_circle</span>
+<span class="text-[10px] font-bold uppercase Inter">Profile</span>
+</div>
+</nav>
+<!-- FAB for Task-Focused screens (Hidden by default, shown for rapid data entry) -->
+<button class="fixed right-6 bottom-20 md:bottom-8 bg-secondary text-white w-14 h-14 rounded-full shadow-lg flex items-center justify-center cursor-pointer active:scale-95 transition-transform z-50">
+<span class="material-symbols-outlined text-3xl">add</span>
+</button>
+</body></html>

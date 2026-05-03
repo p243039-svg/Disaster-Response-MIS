@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&amp;family=Public+Sans:wght@600;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-dim": "#dcd9db",
+                    "outline-variant": "#c6c6cd",
+                    "inverse-on-surface": "#f3f0f2",
+                    "surface-container-highest": "#e4e2e4",
+                    "on-primary-fixed": "#131b2e",
+                    "primary-fixed-dim": "#bec6e0",
+                    "inverse-primary": "#bec6e0",
+                    "surface-container": "#f0edef",
+                    "on-secondary-fixed": "#00174b",
+                    "secondary-container": "#316bf3",
+                    "inverse-surface": "#303032",
+                    "surface-tint": "#565e74",
+                    "secondary": "#0051d5",
+                    "secondary-fixed-dim": "#b4c5ff",
+                    "surface-container-high": "#eae7e9",
+                    "surface": "#fcf8fa",
+                    "on-primary-fixed-variant": "#3f465c",
+                    "tertiary-fixed": "#fcdeb5",
+                    "on-primary-container": "#7c839b",
+                    "secondary-fixed": "#dbe1ff",
+                    "tertiary-fixed-dim": "#dec29a",
+                    "tertiary-container": "#271901",
+                    "primary": "#000000",
+                    "on-tertiary-container": "#98805d",
+                    "on-surface-variant": "#45464d",
+                    "primary-container": "#131b2e",
+                    "on-primary": "#ffffff",
+                    "outline": "#76777d",
+                    "error": "#ba1a1a",
+                    "on-tertiary-fixed-variant": "#574425",
+                    "on-secondary": "#ffffff",
+                    "surface-bright": "#fcf8fa",
+                    "tertiary": "#000000",
+                    "on-secondary-container": "#fefcff",
+                    "error-container": "#ffdad6",
+                    "on-error-container": "#93000a",
+                    "on-background": "#1b1b1d",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-variant": "#e4e2e4",
+                    "surface-container-low": "#f6f3f5",
+                    "on-surface": "#1b1b1d",
+                    "background": "#fcf8fa",
+                    "on-tertiary": "#ffffff",
+                    "primary-fixed": "#dae2fd",
+                    "on-secondary-fixed-variant": "#003ea8",
+                    "on-tertiary-fixed": "#271901",
+                    "on-error": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "sm": "8px",
+                    "lg": "24px",
+                    "base": "4px",
+                    "md": "16px",
+                    "margin": "24px",
+                    "grid-columns": "12",
+                    "gutter": "16px",
+                    "xs": "4px",
+                    "xl": "32px"
+            },
+            "fontFamily": {
+                    "status-badge": ["Public Sans"],
+                    "display-lg": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "data-label": ["Public Sans"],
+                    "body-base": ["Inter"],
+                    "body-sm": ["Inter"]
+            },
+            "fontSize": {
+                    "status-badge": ["11px", {"lineHeight": "12px", "fontWeight": "700"}],
+                    "display-lg": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "data-label": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-base": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #F8FAFC;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-base text-on-surface">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-4 h-14 bg-white border-b border-slate-200">
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-slate-900">menu</button>
+<h1 class="font-sans font-bold tracking-tight text-sm uppercase text-slate-900">Budget Approval</h1>
+</div>
+<div class="flex items-center gap-3">
+<span class="text-xs font-data-label text-slate-500 hidden md:block">COMMANDER OPS-1</span>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-slate-200">
+<img class="w-full h-full object-cover" data-alt="Professional portrait of a middle-aged male officer in a dark uniform with a neutral expression and corporate background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDP_D5yzJFqIP9ze8EjtkOFgr7kb6zEyZtapRqtD5eTL1TdoQl6Ap-4TSht0bscFkWINik_ef_vcWZBgAtfDhJcRIEe3k6ELGqEhL_UYpctwWwHa2iVm4VqdN9fIXnflpDMo8lg7HkV6VlOgF14il_wFtHdFGeWzFzAq8mbbaEkPuV_Fvj_NTpv_2YVPJvdkvwq6FA3S7RlgNqTLtu_K5kJ35E3gGRbAtANmf6EJdd0duElycDO5l7cHDF0atQFsabld8hnjkAkfxgs"/>
+</div>
+</div>
+</header>
+<main class="pt-20 pb-24 px-4 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Left Column: Pending Requests List -->
+<aside class="lg:col-span-4 space-y-md">
+<div class="flex items-center justify-between mb-2">
+<h2 class="font-headline-md text-headline-md text-primary">Pending Requests</h2>
+<span class="bg-blue-100 text-secondary px-2 py-0.5 rounded font-status-badge text-status-badge">4 ACTIVE</span>
+</div>
+<div class="space-y-sm">
+<!-- Request Card 1 -->
+<div class="bg-white border border-outline-variant p-md rounded-lg shadow-sm hover:border-secondary transition-colors cursor-pointer ring-2 ring-secondary/10">
+<div class="flex justify-between items-start mb-sm">
+<span class="font-data-label text-data-label text-outline uppercase">#REQ-9942</span>
+<span class="font-headline-md text-lg text-primary">$25,000</span>
+</div>
+<h3 class="font-bold text-body-base mb-1">Medical Supplies Procurement</h3>
+<p class="text-body-sm text-on-surface-variant mb-md">Event: Hurricane Helena Response</p>
+<div class="flex items-center justify-between">
+<span class="text-xs text-outline italic">By: Sarah Jenkins (Logistics)</span>
+<button class="bg-secondary text-on-secondary font-status-badge text-status-badge px-3 py-1.5 rounded uppercase hover:bg-on-secondary-fixed-variant transition-colors">Review</button>
+</div>
+</div>
+<!-- Request Card 2 -->
+<div class="bg-white border border-outline-variant p-md rounded-lg shadow-sm hover:border-secondary transition-colors cursor-pointer">
+<div class="flex justify-between items-start mb-sm">
+<span class="font-data-label text-data-label text-outline uppercase">#REQ-9945</span>
+<span class="font-headline-md text-lg text-primary">$12,400</span>
+</div>
+<h3 class="font-bold text-body-base mb-1">Satellite Comm Restoration</h3>
+<p class="text-body-sm text-on-surface-variant mb-md">Event: Nor'easter Flooding</p>
+<div class="flex items-center justify-between">
+<span class="text-xs text-outline italic">By: Mark Thorne (Tech Ops)</span>
+<button class="border border-secondary text-secondary font-status-badge text-status-badge px-3 py-1.5 rounded uppercase hover:bg-surface-container transition-colors">Review</button>
+</div>
+</div>
+<!-- Request Card 3 -->
+<div class="bg-white border border-outline-variant p-md rounded-lg shadow-sm hover:border-secondary transition-colors cursor-pointer">
+<div class="flex justify-between items-start mb-sm">
+<span class="font-data-label text-data-label text-outline uppercase">#REQ-9948</span>
+<span class="font-headline-md text-lg text-primary">$8,500</span>
+</div>
+<h3 class="font-bold text-body-base mb-1">Fuel Reserve Replenishment</h3>
+<p class="text-body-sm text-on-surface-variant mb-md">Event: Multi-Zone Alert</p>
+<div class="flex items-center justify-between">
+<span class="text-xs text-outline italic">By: Lisa Wong (Fleet)</span>
+<button class="border border-secondary text-secondary font-status-badge text-status-badge px-3 py-1.5 rounded uppercase">Review</button>
+</div>
+</div>
+</div>
+</aside>
+<!-- Right Column: Approval Workspace -->
+<section class="lg:col-span-8">
+<div class="bg-white border border-outline-variant rounded-xl overflow-hidden shadow-sm flex flex-col h-full">
+<!-- Workspace Header -->
+<div class="bg-surface-container p-lg border-b border-outline-variant">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-md">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-secondary">fact_check</span>
+<h2 class="font-data-label text-data-label text-outline uppercase">Approval Workspace • Request #REQ-9942</h2>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary">Medical Supplies Procurement</h3>
+</div>
+<div class="text-right">
+<span class="text-xs font-data-label text-outline uppercase block">Requested Amount</span>
+<span class="text-display-lg font-display-lg text-primary">$25,000.00</span>
+</div>
+</div>
+</div>
+<!-- Workspace Body -->
+<div class="p-lg flex-grow space-y-xl">
+<!-- Progress Section -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+<div class="md:col-span-2">
+<h4 class="font-data-label text-data-label text-primary uppercase mb-md">Disaster Event: Hurricane Helena Response</h4>
+<div class="space-y-sm">
+<div class="flex justify-between text-xs font-data-label">
+<span class="text-outline">CUMULATIVE BUDGET UTILIZATION</span>
+<span class="text-primary">64% ($1.28M / $2.0M)</span>
+</div>
+<div class="w-full bg-surface-dim h-2 rounded-full overflow-hidden">
+<div class="bg-secondary h-full" style="width: 64%"></div>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-low p-md rounded flex items-center gap-md">
+<span class="material-symbols-outlined text-tertiary-fixed-dim text-3xl" style="font-variation-settings: 'FILL' 1;">warning</span>
+<div>
+<p class="text-[10px] font-data-label text-outline uppercase">Risk Level</p>
+<p class="font-bold text-primary">MODERATE</p>
+</div>
+</div>
+</div>
+<!-- Description -->
+<div class="space-y-sm">
+<h4 class="font-data-label text-data-label text-primary uppercase">Justification &amp; Requirements</h4>
+<div class="bg-surface p-md border border-outline-variant rounded text-body-sm leading-relaxed text-on-surface-variant">
+                            Emergency procurement of trauma kits, antibiotic reserves, and field surgical equipment for Mobile Unit 4. Previous stock was depleted during the initial 48-hour response phase in Zone B. This request covers 100 units of Tactical Combat Casualty Care (TCCC) kits and supplemental hydration salts. Immediate approval required to ensure operational readiness for the projected secondary storm surge on Tuesday.
+                        </div>
+</div>
+<!-- Input Area -->
+<div class="space-y-sm">
+<label class="font-data-label text-data-label text-primary uppercase" for="note">Response Note / Official Directive</label>
+<textarea class="w-full bg-white border border-outline p-md rounded focus:ring-2 focus:ring-secondary focus:outline-none text-body-sm" id="note" placeholder="Enter decision rationale or specific conditions for disbursement..." rows="3"></textarea>
+</div>
+</div>
+<!-- Workspace Footer Actions -->
+<div class="p-lg border-t border-outline-variant bg-surface-container-lowest flex justify-end gap-md">
+<button class="px-xl py-md border border-error text-error font-status-badge text-status-badge uppercase rounded hover:bg-error-container transition-colors">
+                        Reject Request
+                    </button>
+<button class="px-xl py-md bg-emerald-600 text-white font-status-badge text-status-badge uppercase rounded shadow-lg hover:bg-emerald-700 transition-colors">
+                        Approve Funding
+                    </button>
+</div>
+</div>
+</section>
+<!-- Bottom Row: History Table -->
+<section class="lg:col-span-12 mt-md">
+<div class="bg-white border border-outline-variant rounded-lg overflow-hidden shadow-sm">
+<div class="px-lg py-md border-b border-outline-variant bg-surface-container-high flex items-center gap-2">
+<span class="material-symbols-outlined text-outline">history</span>
+<h2 class="font-data-label text-data-label text-primary uppercase">Approval History (Last 3 Records)</h2>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-surface-dim">
+<tr>
+<th class="px-lg py-sm text-[10px] font-data-label text-outline uppercase tracking-wider">Request ID</th>
+<th class="px-lg py-sm text-[10px] font-data-label text-outline uppercase tracking-wider">Category</th>
+<th class="px-lg py-sm text-[10px] font-data-label text-outline uppercase tracking-wider">Amount</th>
+<th class="px-lg py-sm text-[10px] font-data-label text-outline uppercase tracking-wider">Processed By</th>
+<th class="px-lg py-sm text-[10px] font-data-label text-outline uppercase tracking-wider">Status</th>
+<th class="px-lg py-sm text-[10px] font-data-label text-outline uppercase tracking-wider text-right">Timestamp</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100">
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-lg py-md font-mono text-xs font-bold">#REQ-9938</td>
+<td class="px-lg py-md text-body-sm">Potable Water Logistics</td>
+<td class="px-lg py-md text-body-sm font-bold">$18,200</td>
+<td class="px-lg py-md text-body-sm">Commander Ops-1</td>
+<td class="px-lg py-md">
+<span class="bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded font-status-badge text-[9px] uppercase">APPROVED</span>
+</td>
+<td class="px-lg py-md text-xs text-outline text-right">2023-11-04 09:12</td>
+</tr>
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-lg py-md font-mono text-xs font-bold">#REQ-9937</td>
+<td class="px-lg py-md text-body-sm">Temporary Shelter Kits</td>
+<td class="px-lg py-md text-body-sm font-bold">$45,000</td>
+<td class="px-lg py-md text-body-sm">Admin HQ</td>
+<td class="px-lg py-md">
+<span class="bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded font-status-badge text-[9px] uppercase">APPROVED</span>
+</td>
+<td class="px-lg py-md text-xs text-outline text-right">2023-11-04 08:45</td>
+</tr>
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-lg py-md font-mono text-xs font-bold">#REQ-9935</td>
+<td class="px-lg py-md text-body-sm">Non-Essential Fleet Paint</td>
+<td class="px-lg py-md text-body-sm font-bold">$2,100</td>
+<td class="px-lg py-md text-body-sm">Commander Ops-1</td>
+<td class="px-lg py-md">
+<span class="bg-red-100 text-red-800 px-2 py-0.5 rounded font-status-badge text-[9px] uppercase">REJECTED</span>
+</td>
+<td class="px-lg py-md text-xs text-outline text-right">2023-11-03 21:30</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-3 bg-white border-t border-slate-200">
+<div class="flex flex-col items-center justify-center text-slate-500 px-3 py-1">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-sans text-[10px] font-bold uppercase tracking-wider">Dashboard</span>
+</div>
+<div class="flex flex-col items-center justify-center text-blue-700 bg-slate-50 px-3 py-1 rounded-md">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">payments</span>
+<span class="font-sans text-[10px] font-bold uppercase tracking-wider">Requests</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-500 px-3 py-1">
+<span class="material-symbols-outlined">emergency</span>
+<span class="font-sans text-[10px] font-bold uppercase tracking-wider">Events</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-500 px-3 py-1">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-sans text-[10px] font-bold uppercase tracking-wider">Settings</span>
+</div>
+</nav>
+</body></html>

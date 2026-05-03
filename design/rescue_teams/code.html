@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Rescue Teams Management - Disaster Response MIS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Public+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary": "#ffffff",
+                        "primary-container": "#131b2e",
+                        "tertiary-fixed": "#fcdeb5",
+                        "on-surface": "#1b1b1d",
+                        "inverse-primary": "#bec6e0",
+                        "surface-dim": "#dcd9db",
+                        "surface-bright": "#fcf8fa",
+                        "error": "#ba1a1a",
+                        "background": "#fcf8fa",
+                        "on-secondary-container": "#fefcff",
+                        "on-tertiary-fixed-variant": "#574425",
+                        "surface-container": "#f0edef",
+                        "surface-variant": "#e4e2e4",
+                        "on-background": "#1b1b1d",
+                        "surface-container-highest": "#e4e2e4",
+                        "inverse-on-surface": "#f3f0f2",
+                        "primary-fixed-dim": "#bec6e0",
+                        "outline-variant": "#c6c6cd",
+                        "on-secondary-fixed-variant": "#003ea8",
+                        "on-secondary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "surface": "#fcf8fa",
+                        "inverse-surface": "#303032",
+                        "secondary-fixed": "#dbe1ff",
+                        "secondary-container": "#316bf3",
+                        "surface-container-high": "#eae7e9",
+                        "surface-tint": "#565e74",
+                        "on-primary-fixed": "#131b2e",
+                        "on-primary-container": "#7c839b",
+                        "on-tertiary-fixed": "#271901",
+                        "on-primary": "#ffffff",
+                        "outline": "#76777d",
+                        "primary-fixed": "#dae2fd",
+                        "tertiary-fixed-dim": "#dec29a",
+                        "tertiary": "#000000",
+                        "on-surface-variant": "#45464d",
+                        "on-secondary-fixed": "#00174b",
+                        "on-error-container": "#93000a",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "tertiary-container": "#271901",
+                        "secondary": "#0051d5",
+                        "on-error": "#ffffff",
+                        "primary": "#000000",
+                        "on-tertiary-container": "#98805d",
+                        "secondary-fixed-dim": "#b4c5ff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#f6f3f5"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "grid-columns": "12",
+                        "xl": "32px",
+                        "sm": "8px",
+                        "margin": "24px",
+                        "gutter": "16px",
+                        "md": "16px",
+                        "base": "4px",
+                        "xs": "4px",
+                        "lg": "24px"
+                    },
+                    "fontFamily": {
+                        "status-badge": ["Public Sans"],
+                        "body-base": ["Inter"],
+                        "data-label": ["Public Sans"],
+                        "body-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "display-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "status-badge": ["11px", { "lineHeight": "12px", "fontWeight": "700" }],
+                        "body-base": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "data-label": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "display-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background flex h-screen overflow-hidden antialiased">
+<!-- Desktop Navigation Drawer -->
+<nav class="hidden md:flex flex-col fixed left-0 top-0 h-full z-40 w-64 border-r border-[#E2E8F0] dark:border-slate-800 bg-white dark:bg-slate-900 font-inter text-sm tracking-wide">
+<!-- Header Profile Area -->
+<div class="px-4 py-6 border-b border-[#E2E8F0] dark:border-slate-800 flex flex-col gap-2">
+<div class="flex items-center gap-3">
+<img alt="Command Center Officer" class="w-10 h-10 rounded-full object-cover border border-[#E2E8F0]" data-alt="Close up portrait of a serious command center officer in uniform under fluorescent lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBOvWusFQDGeqBAa7ihCOrcD96-2wd_W0Gfz970yp13y1h0cK3qFPVJi92ixO0cPKJOmWyV0HdGjEA81Cfe5XZ_3yKJzhB9l-t02v1R9GT-mAa-O4yzvI6GEayFiTRezIeCtRmKP0IcrQVoBpoYDCNv3XRONo2J5usS3Y8uiC2t2sucJV4UF3y0wGGVrPacgQi8bq4xt9KFzPRLqUH4mmBb2edainh9DIRlLBFgmEucij6gC0ypAi-bkQyiieKpo-eHqv4Wac0QclV3"/>
+<div>
+<h2 class="font-bold text-[#0F172A] dark:text-slate-100">Dispatcher Alpha</h2>
+<p class="text-xs text-slate-600 dark:text-slate-400">Field Commander</p>
+</div>
+</div>
+<div class="mt-4">
+<span class="text-lg font-black text-blue-800 dark:text-blue-400 uppercase">Disaster MIS</span>
+</div>
+</div>
+<!-- Navigation Links -->
+<div class="flex-1 overflow-y-auto py-4 flex flex-col gap-1">
+<a class="text-slate-600 dark:text-slate-400 px-4 py-3 flex items-center gap-3 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-all duration-200 ease-in-out cursor-pointer active:opacity-70" href="#">
+<span class="material-symbols-outlined">crisis_alert</span>
+                Incident Tracking
+            </a>
+<!-- Active Tab -->
+<a class="bg-slate-100 dark:bg-slate-800 text-blue-700 dark:text-blue-400 border-l-4 border-blue-600 px-4 py-3 flex items-center gap-3 transition-all duration-200 ease-in-out cursor-pointer active:opacity-70" href="#">
+<span class="material-symbols-outlined">groups</span>
+                Rescue Teams
+            </a>
+<a class="text-slate-600 dark:text-slate-400 px-4 py-3 flex items-center gap-3 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-all duration-200 ease-in-out cursor-pointer active:opacity-70" href="#">
+<span class="material-symbols-outlined">monitoring</span>
+                Analytics Reports
+            </a>
+<a class="text-slate-600 dark:text-slate-400 px-4 py-3 flex items-center gap-3 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-all duration-200 ease-in-out cursor-pointer active:opacity-70" href="#">
+<span class="material-symbols-outlined">fact_check</span>
+                Approval Workflows
+            </a>
+<a class="text-slate-600 dark:text-slate-400 px-4 py-3 flex items-center gap-3 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-all duration-200 ease-in-out cursor-pointer active:opacity-70" href="#">
+<span class="material-symbols-outlined">manage_accounts</span>
+                User Management
+            </a>
+<a class="text-slate-600 dark:text-slate-400 px-4 py-3 flex items-center gap-3 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-all duration-200 ease-in-out cursor-pointer active:opacity-70" href="#">
+<span class="material-symbols-outlined">history</span>
+                Audit Logs
+            </a>
+</div>
+</nav>
+<!-- Main Content Area Wrapper -->
+<main class="flex-1 flex flex-col h-screen overflow-hidden md:ml-64 relative bg-background">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center h-16 px-4 w-full sticky top-0 z-50 border-b border-[#E2E8F0] dark:border-slate-800 bg-[#F8FAFC] dark:bg-slate-950 font-inter antialiased tracking-tight">
+<div class="flex items-center gap-4">
+<button class="md:hidden text-[#0F172A] dark:text-slate-100 cursor-pointer active:opacity-70 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors duration-150 p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="text-xl font-bold text-[#0F172A] dark:text-white uppercase">Disaster Response MIS</h1>
+</div>
+<div class="flex items-center">
+<img alt="User profile avatar" class="w-8 h-8 rounded-full border border-outline-variant cursor-pointer active:opacity-70" data-alt="Close up portrait of a serious command center officer in uniform under fluorescent lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-PNFv1qpq5Y8DedX5NaR4Pi1DiWG_e5KudxW2x97qwP2OU1tfwqe6rXsD_0xprIa_bI_NsaYl5GtjBeiGL3n50uviqagGyZV15YfpaIHaVycz6nmLdNK404Exxly-YhnuE8BLQ0A7t0QoWzhNjKijN9mtGqi3mpKnvHqLl6UkNwlbViRzirA3OzHKgqaTrGc4O3lrSBPIAnu3yNAs1m7hIGBg_KeMkBScHCpGsHNccBC2HTz2kJTTs5SoeumFBf6nvPNOm3BxoyLN"/>
+</div>
+</header>
+<!-- Scrollable Content Canvas -->
+<div class="flex-1 overflow-y-auto p-gutter md:p-margin pb-[80px] md:pb-margin space-y-lg">
+<!-- Page Header & KPIs -->
+<section class="flex flex-col md:flex-row justify-between items-start md:items-end gap-md">
+<div class="flex flex-col gap-xs">
+<h2 class="font-display-lg text-display-lg text-on-surface">Active Teams</h2>
+<p class="font-body-base text-body-base text-on-surface-variant">Manage and monitor field deployment units.</p>
+</div>
+<div class="flex gap-sm">
+<div class="bg-surface-container border border-outline-variant rounded px-md py-sm flex flex-col items-center min-w-[80px]">
+<span class="font-display-lg text-headline-md text-on-surface">24</span>
+<span class="font-data-label text-data-label text-on-surface-variant uppercase">Total</span>
+</div>
+<div class="bg-secondary-fixed border border-secondary-fixed-dim rounded px-md py-sm flex flex-col items-center min-w-[80px]">
+<span class="font-display-lg text-headline-md text-on-secondary-fixed">18</span>
+<span class="font-data-label text-data-label text-on-secondary-fixed-variant uppercase">Deployed</span>
+</div>
+</div>
+</section>
+<!-- Teams Grid (Data Tables / Cards) -->
+<section class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-gutter">
+<!-- Card 1: Medical (Assigned) -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-md flex flex-col gap-md relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-secondary-container"></div>
+<div class="flex justify-between items-start pl-sm">
+<div class="flex items-center gap-sm">
+<div class="bg-surface-container-highest p-2 rounded text-on-surface">
+<span class="material-symbols-outlined">medical_services</span>
+</div>
+<div class="flex flex-col">
+<h3 class="font-headline-md text-[18px] leading-[24px] text-on-surface">Med-Unit Alpha</h3>
+<span class="font-data-label text-data-label text-on-surface-variant">Medical</span>
+</div>
+</div>
+<span class="font-status-badge text-status-badge bg-secondary-fixed text-on-secondary-fixed-variant px-2 py-1 rounded-full">Assigned</span>
+</div>
+<div class="flex flex-col gap-sm pl-sm border-t border-outline-variant pt-md">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-outline">location_on</span>
+<span class="font-body-sm text-body-sm text-on-surface">Sector 4 - Evac Center Primary</span>
+</div>
+<div class="flex items-center gap-2 mt-xs">
+<img alt="Lead" class="w-6 h-6 rounded-full border border-outline-variant" data-alt="Portrait of a female doctor in scrubs looking focused" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-RCd6_hz28hvX_vGJdb9C3t1v5UmZ2Wo9jz-4zfSsQUgmoSbMsDHHaDhjDZkOjPIixILfd3EfEV9UV8iIfterGniS0E_Evo_3N5oC88qcRKSzqebumWvV78voYq4y0eEl2nQqpKRWMz8Kc558LHrollxMb9KzGhIzKduYbywe_fkFX6TG9YcaaH8hyzz7557A0afBn2L8xxqKfbBH2NYaD4V4yWZVNBe6Uz9eUtOm28OfhSYULbkhld6xZf4Bnn2_X0f_B_JQZblm"/>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Lead: <strong class="text-on-surface font-semibold">Dr. S. Jenkins</strong></span>
+</div>
+</div>
+<div class="flex justify-between items-center pl-sm mt-auto pt-sm">
+<div class="flex items-center gap-2">
+<span class="font-data-label text-data-label text-on-surface-variant">AVAILABILITY</span>
+<!-- Toggle Active -->
+<button class="w-[36px] h-[20px] bg-secondary-container rounded-full relative flex items-center px-1 transition-colors cursor-pointer">
+<span class="w-[14px] h-[14px] bg-on-secondary-container rounded-full absolute right-1 shadow-sm"></span>
+</button>
+</div>
+<button class="font-data-label text-data-label text-secondary px-3 py-1.5 rounded hover:bg-secondary-fixed transition-colors">DETAILS</button>
+</div>
+</article>
+<!-- Card 2: Fire (Busy) -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-md flex flex-col gap-md relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-error-container"></div>
+<div class="flex justify-between items-start pl-sm">
+<div class="flex items-center gap-sm">
+<div class="bg-surface-container-highest p-2 rounded text-on-surface">
+<span class="material-symbols-outlined">local_fire_department</span>
+</div>
+<div class="flex flex-col">
+<h3 class="font-headline-md text-[18px] leading-[24px] text-on-surface">Engine Co. 07</h3>
+<span class="font-data-label text-data-label text-on-surface-variant">Fire</span>
+</div>
+</div>
+<span class="font-status-badge text-status-badge bg-error-container text-on-error-container px-2 py-1 rounded-full">Busy</span>
+</div>
+<div class="flex flex-col gap-sm pl-sm border-t border-outline-variant pt-md">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-outline">location_on</span>
+<span class="font-body-sm text-body-sm text-on-surface">Downtown Core (Inc #402)</span>
+</div>
+<div class="flex items-center gap-2 mt-xs">
+<img alt="Lead" class="w-6 h-6 rounded-full border border-outline-variant" data-alt="Portrait of a rugged male firefighter in uniform" src="https://lh3.googleusercontent.com/aida-public/AB6AXuATHEifmpHYVuLkBarg6WlNFdK52-ABikQC7webQ2qoczWaNdsxasySoWZ4YueikvuwyFCp_WI9J9XVr0UxDwhLV3HRTDkYBBfRkSQT9imZaxzU16aaUIJjJtxP3TpX381VCiB_9E8iBzXZ11hV2kKV2OjOcdmrAGQ2Gt7hh8kRiqQLI1flHLHW7-Sd7cZ1sHgeszegr7Xi3nRYp9Y8ldnVObebYg-2vvG83_j4B5H_0wGakxUMjUuWtOZ5v_-q6plSM8f_jDS-4HHR"/>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Lead: <strong class="text-on-surface font-semibold">Cpt. Marcus R.</strong></span>
+</div>
+</div>
+<div class="flex justify-between items-center pl-sm mt-auto pt-sm">
+<div class="flex items-center gap-2 opacity-50 pointer-events-none">
+<span class="font-data-label text-data-label text-on-surface-variant">AVAILABILITY</span>
+<!-- Toggle Inactive (Locked due to busy) -->
+<button class="w-[36px] h-[20px] bg-surface-variant rounded-full relative flex items-center px-1">
+<span class="w-[14px] h-[14px] bg-outline rounded-full absolute left-1"></span>
+</button>
+</div>
+<button class="font-data-label text-data-label text-secondary px-3 py-1.5 rounded hover:bg-secondary-fixed transition-colors">DETAILS</button>
+</div>
+</article>
+<!-- Card 3: Rescue (Available) -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-md flex flex-col gap-md relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-surface-tint"></div>
+<div class="flex justify-between items-start pl-sm">
+<div class="flex items-center gap-sm">
+<div class="bg-surface-container-highest p-2 rounded text-on-surface">
+<span class="material-symbols-outlined">support</span>
+</div>
+<div class="flex flex-col">
+<h3 class="font-headline-md text-[18px] leading-[24px] text-on-surface">SAR Bravo</h3>
+<span class="font-data-label text-data-label text-on-surface-variant">Search &amp; Rescue</span>
+</div>
+</div>
+<span class="font-status-badge text-status-badge bg-surface-container-high text-on-surface-variant px-2 py-1 rounded-full border border-outline-variant">Available</span>
+</div>
+<div class="flex flex-col gap-sm pl-sm border-t border-outline-variant pt-md">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-outline">location_on</span>
+<span class="font-body-sm text-body-sm text-on-surface">Station 2 - Standby</span>
+</div>
+<div class="flex items-center gap-2 mt-xs">
+<img alt="Lead" class="w-6 h-6 rounded-full border border-outline-variant" data-alt="Portrait of a determined search and rescue operative" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDi3E4g64Dseu3lFAXykF61xX0XvS1YcLJ9pD3a-Ms9usUH3FNU_9eesr3FywYYhHrsAdp9DfSsu_uo-2ARSmJJkA9ekssCjBiMxvR6quWq4mnsBnEvZj6EC95_dXcNjUH_UBvEsSfi7glGvht3ZFcMZGz3hJKTRVyqbkYvuX8O3pY3pVUyN0kGaxupqUlfdGALy-x-OYjkTxqVhUIgq1fZpY0NF8g9K5E3dJOR2cXoxFfGud_L57N2pBDYnfg4frZc3YTWnpYnTM8S"/>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Lead: <strong class="text-on-surface font-semibold">Lt. Dan T.</strong></span>
+</div>
+</div>
+<div class="flex justify-between items-center pl-sm mt-auto pt-sm">
+<div class="flex items-center gap-2">
+<span class="font-data-label text-data-label text-on-surface-variant">AVAILABILITY</span>
+<!-- Toggle Inactive but selectable -->
+<button class="w-[36px] h-[20px] bg-surface-variant rounded-full relative flex items-center px-1 cursor-pointer transition-colors hover:bg-outline-variant">
+<span class="w-[14px] h-[14px] bg-outline rounded-full absolute left-1"></span>
+</button>
+</div>
+<button class="font-data-label text-data-label text-secondary px-3 py-1.5 rounded hover:bg-secondary-fixed transition-colors">DETAILS</button>
+</div>
+</article>
+<!-- Card 4: Medical (Assigned) -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-md flex flex-col gap-md relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-secondary-container"></div>
+<div class="flex justify-between items-start pl-sm">
+<div class="flex items-center gap-sm">
+<div class="bg-surface-container-highest p-2 rounded text-on-surface">
+<span class="material-symbols-outlined">medical_services</span>
+</div>
+<div class="flex flex-col">
+<h3 class="font-headline-md text-[18px] leading-[24px] text-on-surface">Med-Unit Delta</h3>
+<span class="font-data-label text-data-label text-on-surface-variant">Medical</span>
+</div>
+</div>
+<span class="font-status-badge text-status-badge bg-secondary-fixed text-on-secondary-fixed-variant px-2 py-1 rounded-full">Assigned</span>
+</div>
+<div class="flex flex-col gap-sm pl-sm border-t border-outline-variant pt-md">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-outline">location_on</span>
+<span class="font-body-sm text-body-sm text-on-surface">River East Encampment</span>
+</div>
+<div class="flex items-center gap-2 mt-xs">
+<img alt="Lead" class="w-6 h-6 rounded-full border border-outline-variant" data-alt="Portrait of an experienced paramedic wearing high visibility gear" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAL6Q9MBheKQCvZAeNFnoBLeVnsnqEA1Yjv_ZXjLZa0yNKDD8TnUvla7M-uoS1-xETe7nzYpMmZQ8PWuaoLfEK2DEv0INILnuDUJvc2dcScFfbWEUhvSw2_EM8ZfTWpYZLZOEKGQ60ys6GLzzOTEOd3j-V5aZDQ8J8l9FyMzxwRG3fAz9gmSr9OJSkH9OOuQjMA_KtgumT65EBtKVy_-RKOOAZbL5AgFyapBql8hnI5KrFx_Gwa8kNpsp9kuKLLw5YNVIPoiv6JZs5S"/>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Lead: <strong class="text-on-surface font-semibold">Prm. Elena V.</strong></span>
+</div>
+</div>
+<div class="flex justify-between items-center pl-sm mt-auto pt-sm">
+<div class="flex items-center gap-2">
+<span class="font-data-label text-data-label text-on-surface-variant">AVAILABILITY</span>
+<!-- Toggle Active -->
+<button class="w-[36px] h-[20px] bg-secondary-container rounded-full relative flex items-center px-1 transition-colors cursor-pointer">
+<span class="w-[14px] h-[14px] bg-on-secondary-container rounded-full absolute right-1 shadow-sm"></span>
+</button>
+</div>
+<button class="font-data-label text-data-label text-secondary px-3 py-1.5 rounded hover:bg-secondary-fixed transition-colors">DETAILS</button>
+</div>
+</article>
+</section>
+</div>
+</main>
+<!-- Mobile Bottom Navigation Bar -->
+<nav class="md:hidden fixed bottom-0 w-full flex justify-around items-center h-16 px-2 pb-safe border-t border-[#E2E8F0] dark:border-slate-800 bg-white dark:bg-slate-900 z-50 shadow-[0_-4px_12px_rgba(0,0,0,0.05)] font-inter text-[10px] font-bold uppercase tracking-widest">
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 py-1 px-3 hover:text-blue-600 dark:hover:text-blue-300 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined mb-1">emergency</span>
+            Incidents
+        </a>
+<!-- Active Mobile Tab -->
+<a class="flex flex-col items-center justify-center bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 rounded-lg py-1 px-3 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined mb-1">support_agent</span>
+            Teams
+        </a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 py-1 px-3 hover:text-blue-600 dark:hover:text-blue-300 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined mb-1">location_on</span>
+            Map
+        </a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 py-1 px-3 hover:text-blue-600 dark:hover:text-blue-300 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined mb-1">notification_important</span>
+            Alerts
+        </a>
+</nav>
+</body></html>

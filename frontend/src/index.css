@@ -1,0 +1,230 @@
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════════
+   MATERIAL DESIGN 3 THEME (Tailwind v4)
+   ═══════════════════════════════════════════════ */
+@theme {
+  --color-primary: #000000;
+  --color-primary-container: #131b2e;
+  --color-on-primary: #ffffff;
+  --color-on-primary-container: #7c839b;
+  --color-primary-fixed: #dae2fd;
+  --color-primary-fixed-dim: #bec6e0;
+  --color-on-primary-fixed: #131b2e;
+  --color-on-primary-fixed-variant: #3f465c;
+
+  --color-secondary: #0051d5;
+  --color-secondary-container: #316bf3;
+  --color-on-secondary: #ffffff;
+  --color-on-secondary-container: #fefcff;
+  --color-secondary-fixed: #dbe1ff;
+  --color-secondary-fixed-dim: #b4c5ff;
+  --color-on-secondary-fixed: #00174b;
+  --color-on-secondary-fixed-variant: #003ea8;
+
+  --color-tertiary: #000000;
+  --color-tertiary-container: #271901;
+  --color-on-tertiary: #ffffff;
+  --color-on-tertiary-container: #98805d;
+  --color-tertiary-fixed: #fcdeb5;
+  --color-tertiary-fixed-dim: #dec29a;
+  --color-on-tertiary-fixed: #271901;
+  --color-on-tertiary-fixed-variant: #574425;
+
+  --color-error: #ba1a1a;
+  --color-error-container: #ffdad6;
+  --color-on-error: #ffffff;
+  --color-on-error-container: #93000a;
+
+  --color-surface: #fcf8fa;
+  --color-surface-dim: #dcd9db;
+  --color-surface-bright: #fcf8fa;
+  --color-surface-variant: #e4e2e4;
+  --color-surface-container: #f0edef;
+  --color-surface-container-low: #f6f3f5;
+  --color-surface-container-high: #eae7e9;
+  --color-surface-container-highest: #e4e2e4;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-tint: #565e74;
+  --color-on-surface: #1b1b1d;
+  --color-on-surface-variant: #45464d;
+
+  --color-outline: #76777d;
+  --color-outline-variant: #c6c6cd;
+  --color-inverse-surface: #303032;
+  --color-inverse-on-surface: #f3f0f2;
+  --color-inverse-primary: #bec6e0;
+  --color-background: #fcf8fa;
+  --color-on-background: #1b1b1d;
+
+  --radius-sm: 0.125rem;
+  --radius-lg: 0.25rem;
+  --radius-xl: 0.5rem;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-label: "Public Sans", sans-serif;
+}
+
+/* ═══════════════════════════════════════════════
+   GLOBAL BASE STYLES
+   ═══════════════════════════════════════════════ */
+@layer base {
+  body {
+    background-color: var(--color-surface);
+    color: var(--color-on-surface);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* ═══════════════════════════════════════════════
+   CUSTOM COMPONENTS & UTILITIES
+   ═══════════════════════════════════════════════ */
+
+/* Typography */
+.text-display-lg {
+  font-size: 36px;
+  line-height: 44px;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+
+.text-headline-md {
+  font-size: 24px;
+  line-height: 32px;
+  letter-spacing: -0.01em;
+  font-weight: 600;
+}
+
+.text-body-base {
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.text-body-sm {
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.text-data-label {
+  font-family: var(--font-label);
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+}
+
+.text-status-badge {
+  font-family: var(--font-label);
+  font-size: 11px;
+  line-height: 12px;
+  font-weight: 700;
+}
+
+/* Core Components */
+.card-surface {
+  background-color: var(--color-surface-container-lowest);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-sm);
+  padding: 1.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 px-6 py-3 bg-secondary text-white font-bold rounded-sm transition-opacity cursor-pointer border-none shadow-sm;
+  font-family: var(--font-label);
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.btn-primary:hover {
+  opacity: 0.9;
+}
+
+.btn-outlined {
+  @apply inline-flex items-center justify-center gap-2 px-4 py-2 bg-transparent text-on-surface border border-outline rounded-sm transition-colors cursor-pointer;
+  font-family: var(--font-label);
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.btn-outlined:hover {
+  background-color: var(--color-surface-container-low);
+}
+
+.input-field {
+  @apply w-full px-4 py-3 bg-white border border-outline-variant text-on-surface rounded-sm outline-none transition-all;
+  font-family: var(--font-sans);
+}
+
+.input-field:focus {
+  border-color: var(--color-secondary);
+  box-shadow: 0 0 0 2px rgba(0, 81, 213, 0.1);
+}
+
+/* Status Badges */
+.badge-critical {
+  @apply inline-flex items-center gap-1 font-bold bg-error-container text-on-error-container px-2 py-0.5 rounded-sm uppercase tracking-wider;
+  font-family: var(--font-label);
+  font-size: 11px;
+}
+
+.badge-stable {
+  @apply inline-flex items-center gap-1 font-bold bg-[#E6F4EA] text-[#137333] px-2 py-0.5 rounded-sm uppercase border border-[#CEEAD6];
+  font-family: var(--font-label);
+  font-size: 11px;
+}
+
+.badge-assigned {
+  @apply inline-flex items-center gap-1 font-bold bg-secondary-fixed text-on-secondary-fixed-variant px-2 py-0.5 rounded-sm uppercase;
+  font-family: var(--font-label);
+  font-size: 11px;
+}
+
+.badge-pending {
+  @apply inline-flex items-center gap-1 font-bold bg-[#FEF7E0] text-[#B06000] px-2 py-0.5 rounded-sm uppercase border border-[#FCE8B2];
+  font-family: var(--font-label);
+  font-size: 11px;
+}
+
+/* Material Symbols Icon Defaults */
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  vertical-align: middle;
+  line-height: 1;
+}
+
+/* Layout Classes */
+.main-content {
+  margin-left: 0;
+  transition: margin-left 0.2s ease;
+}
+
+@media (min-width: 1024px) {
+  .main-content {
+    margin-left: 16rem;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c6c6cd;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #76777d;
+}

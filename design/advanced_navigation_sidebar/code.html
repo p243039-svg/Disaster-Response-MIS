@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Disaster Response MIS - Navigation</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Public+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary": "#ffffff",
+                        "primary-fixed": "#dae2fd",
+                        "on-secondary-fixed-variant": "#003ea8",
+                        "on-tertiary-fixed": "#271901",
+                        "on-error": "#ffffff",
+                        "surface-bright": "#fcf8fa",
+                        "tertiary": "#000000",
+                        "on-secondary-container": "#fefcff",
+                        "error-container": "#ffdad6",
+                        "on-error-container": "#93000a",
+                        "on-background": "#1b1b1d",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-variant": "#e4e2e4",
+                        "surface-container-low": "#f6f3f5",
+                        "on-surface": "#1b1b1d",
+                        "background": "#fcf8fa",
+                        "outline": "#76777d",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed-variant": "#574425",
+                        "on-secondary": "#ffffff",
+                        "on-surface-variant": "#45464d",
+                        "primary-container": "#131b2e",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed": "#dbe1ff",
+                        "tertiary-fixed-dim": "#dec29a",
+                        "tertiary-container": "#271901",
+                        "primary": "#000000",
+                        "on-tertiary-container": "#98805d",
+                        "surface-container-high": "#eae7e9",
+                        "surface": "#fcf8fa",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "tertiary-fixed": "#fcdeb5",
+                        "on-primary-container": "#7c839b",
+                        "surface-container": "#f0edef",
+                        "on-secondary-fixed": "#00174b",
+                        "secondary-container": "#316bf3",
+                        "inverse-surface": "#303032",
+                        "surface-tint": "#565e74",
+                        "secondary": "#0051d5",
+                        "secondary-fixed-dim": "#b4c5ff",
+                        "surface-dim": "#dcd9db",
+                        "outline-variant": "#c6c6cd",
+                        "inverse-on-surface": "#f3f0f2",
+                        "surface-container-highest": "#e4e2e4",
+                        "on-primary-fixed": "#131b2e",
+                        "primary-fixed-dim": "#bec6e0",
+                        "inverse-primary": "#bec6e0"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "md": "16px",
+                        "grid-columns": "12",
+                        "margin": "24px",
+                        "lg": "24px",
+                        "sm": "8px",
+                        "base": "4px",
+                        "xs": "4px",
+                        "xl": "32px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Inter"],
+                        "status-badge": ["Public Sans"],
+                        "display-lg": ["Inter"],
+                        "body-base": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "data-label": ["Public Sans"]
+                    },
+                    "fontSize": {
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "status-badge": ["11px", { "lineHeight": "12px", "fontWeight": "700" }],
+                        "display-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-base": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "data-label": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        .nav-item-enter {
+            animation: slideIn 0.3s ease-out forwards;
+            opacity: 0;
+            transform: translateX(-10px);
+        }
+        
+        @keyframes slideIn {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background h-screen w-screen overflow-hidden font-body-base text-body-base relative">
+<!-- Blurred Background Context -->
+<div class="absolute inset-0 z-0 overflow-hidden blur-sm brightness-75">
+<header class="flex items-center justify-between w-full h-16 px-6 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 text-slate-900 dark:text-slate-50 font-inter text-sm font-medium tracking-tight docked full-width top-0 sticky">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined" data-icon="emergency">emergency</span>
+<span class="text-lg font-black tracking-tighter text-slate-900 dark:text-slate-100">Disaster Response MIS</span>
+</div>
+</header>
+<main class="p-lg grid grid-cols-12 gap-gutter">
+<div class="col-span-12 md:col-span-8 bg-surface-container-lowest border border-surface-variant p-lg rounded-DEFAULT h-64"></div>
+<div class="col-span-12 md:col-span-4 bg-surface-container-lowest border border-surface-variant p-lg rounded-DEFAULT h-64"></div>
+</main>
+</div>
+<!-- Overlay / Scrim -->
+<div class="absolute inset-0 bg-slate-900/40 z-40 transition-opacity backdrop-blur-sm"></div>
+<!-- NavigationDrawer Component -->
+<nav class="fixed left-0 top-0 h-screen w-72 border-r border-slate-200/50 dark:border-slate-800/50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md text-slate-900 dark:text-slate-100 font-inter text-[13px] font-medium flat no shadows z-50 flex flex-col py-6 space-y-2 transform transition-transform duration-300 translate-x-0 shadow-2xl">
+<!-- Profile Header -->
+<div class="px-6 pb-6 border-b border-slate-200/50 dark:border-slate-800/50 mb-2">
+<div class="flex items-center gap-4">
+<div class="relative">
+<img alt="Field Commander Profile" class="w-14 h-14 rounded-full object-cover border-2 border-white dark:border-slate-800 shadow-md" data-alt="Professional headshot of a serious female emergency response commander in dark uniform, neutral lighting, solid background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAdVtamF0g2DeEA43dYT-6I28sCuPlYdSRTwKS98Da7xRBjdqgJFiD75sIGe5VI2rpuIe_v-rUyLXTydnO6BgCoMkDbWIBzIqNHHF_TBVng3ZY_TjYjIpjYgAPN2Ez2K-8wQlFARov894-P2EV_v6L1ZAi8l7EUpjrs_CA9a_aegUSuZirwi-DkFVjhrIzJyxM5r4w3s2d1OCMiWykEqz3c4fa91dNpZA7Bf-wEKkOlTxFBoRU1gWYH43qRIUSnqTuWyJaj-nmtFd2A"/>
+<span class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-green-500 border-2 border-white dark:border-slate-900 rounded-full"></span>
+</div>
+<div class="flex flex-col">
+<span class="text-sm text-slate-900 dark:text-white font-bold tracking-tight">Cmdr. Sarah Chen</span>
+<span class="text-xs text-slate-500 dark:text-slate-400 font-medium">Field Operations Lead</span>
+<div class="flex items-center gap-1 mt-1">
+<span class="w-2 h-2 rounded-full bg-blue-500/20 flex items-center justify-center">
+<span class="w-1 h-1 rounded-full bg-blue-600"></span>
+</span>
+<span class="text-[10px] uppercase tracking-wider text-blue-600 dark:text-blue-400 font-bold">Region 4</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Navigation Links -->
+<div class="flex-1 overflow-y-auto px-3 space-y-1">
+<!-- Active State: Dashboard -->
+<a class="nav-item-enter flex items-center gap-3 px-3 py-2.5 bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-400 rounded-lg hover:bg-blue-100/50 dark:hover:bg-blue-900/30 transition-all duration-200 group" href="#" style="animation-delay: 0.05s;">
+<span class="material-symbols-outlined text-blue-600 dark:text-blue-500" data-icon="grid_view" data-weight="fill" style="font-variation-settings: 'FILL' 1;">grid_view</span>
+<span class="font-semibold">Dashboard</span>
+</a>
+<!-- Inactive States -->
+<a class="nav-item-enter flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-100/50 dark:hover:bg-slate-800/50 rounded-lg transition-all duration-200 group" href="#" style="animation-delay: 0.1s;">
+<span class="material-symbols-outlined group-hover:text-slate-800 dark:group-hover:text-slate-300 transition-colors" data-icon="warning">warning</span>
+<span>Incidents</span>
+</a>
+<a class="nav-item-enter flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-100/50 dark:hover:bg-slate-800/50 rounded-lg transition-all duration-200 group" href="#" style="animation-delay: 0.15s;">
+<span class="material-symbols-outlined group-hover:text-slate-800 dark:group-hover:text-slate-300 transition-colors" data-icon="cell_tower">cell_tower</span>
+<span>Field Operations</span>
+</a>
+<a class="nav-item-enter flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-100/50 dark:hover:bg-slate-800/50 rounded-lg transition-all duration-200 group" href="#" style="animation-delay: 0.2s;">
+<span class="material-symbols-outlined group-hover:text-slate-800 dark:group-hover:text-slate-300 transition-colors" data-icon="inventory">inventory</span>
+<span>Inventory</span>
+</a>
+<a class="nav-item-enter flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-100/50 dark:hover:bg-slate-800/50 rounded-lg transition-all duration-200 group" href="#" style="animation-delay: 0.25s;">
+<span class="material-symbols-outlined group-hover:text-slate-800 dark:group-hover:text-slate-300 transition-colors" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span>Finance</span>
+</a>
+<a class="nav-item-enter flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-100/50 dark:hover:bg-slate-800/50 rounded-lg transition-all duration-200 group" href="#" style="animation-delay: 0.3s;">
+<span class="material-symbols-outlined group-hover:text-slate-800 dark:group-hover:text-slate-300 transition-colors" data-icon="history">history</span>
+<span>Audit Logs</span>
+</a>
+<a class="nav-item-enter flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-100/50 dark:hover:bg-slate-800/50 rounded-lg transition-all duration-200 group" href="#" style="animation-delay: 0.35s;">
+<span class="material-symbols-outlined group-hover:text-slate-800 dark:group-hover:text-slate-300 transition-colors" data-icon="group">group</span>
+<span>Users (Admin)</span>
+</a>
+<a class="nav-item-enter flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-100/50 dark:hover:bg-slate-800/50 rounded-lg transition-all duration-200 group" href="#" style="animation-delay: 0.4s;">
+<span class="material-symbols-outlined group-hover:text-slate-800 dark:group-hover:text-slate-300 transition-colors" data-icon="fact_check">fact_check</span>
+<span>Approvals</span>
+</a>
+<a class="nav-item-enter flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-100/50 dark:hover:bg-slate-800/50 rounded-lg transition-all duration-200 group" href="#" style="animation-delay: 0.45s;">
+<span class="material-symbols-outlined group-hover:text-slate-800 dark:group-hover:text-slate-300 transition-colors" data-icon="bar_chart">bar_chart</span>
+<span>Reports</span>
+</a>
+</div>
+<!-- Bottom Action -->
+<div class="px-6 pt-4 border-t border-slate-200/50 dark:border-slate-800/50 mt-auto nav-item-enter" style="animation-delay: 0.5s;">
+<button class="flex items-center gap-3 px-3 py-2.5 w-full text-left text-slate-600 dark:text-slate-400 hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-all duration-200 group">
+<span class="material-symbols-outlined group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors" data-icon="logout">logout</span>
+<span class="font-medium">Sign Out</span>
+</button>
+</div>
+</nav>
+</body></html>

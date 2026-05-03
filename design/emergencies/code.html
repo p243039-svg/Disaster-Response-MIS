@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Disaster Response MIS - Incident Tracking</title>
+<!-- Google Fonts: Public Sans & Inter -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Public+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary": "#ffffff",
+                        "primary-container": "#131b2e",
+                        "tertiary-fixed": "#fcdeb5",
+                        "on-surface": "#1b1b1d",
+                        "inverse-primary": "#bec6e0",
+                        "surface-dim": "#dcd9db",
+                        "surface-bright": "#fcf8fa",
+                        "error": "#ba1a1a",
+                        "background": "#fcf8fa",
+                        "on-secondary-container": "#fefcff",
+                        "on-tertiary-fixed-variant": "#574425",
+                        "surface-container": "#f0edef",
+                        "surface-variant": "#e4e2e4",
+                        "on-background": "#1b1b1d",
+                        "surface-container-highest": "#e4e2e4",
+                        "inverse-on-surface": "#f3f0f2",
+                        "primary-fixed-dim": "#bec6e0",
+                        "outline-variant": "#c6c6cd",
+                        "on-secondary-fixed-variant": "#003ea8",
+                        "on-secondary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "surface": "#fcf8fa",
+                        "inverse-surface": "#303032",
+                        "secondary-fixed": "#dbe1ff",
+                        "secondary-container": "#316bf3",
+                        "surface-container-high": "#eae7e9",
+                        "surface-tint": "#565e74",
+                        "on-primary-fixed": "#131b2e",
+                        "on-primary-container": "#7c839b",
+                        "on-tertiary-fixed": "#271901",
+                        "on-primary": "#ffffff",
+                        "outline": "#76777d",
+                        "primary-fixed": "#dae2fd",
+                        "tertiary-fixed-dim": "#dec29a",
+                        "tertiary": "#000000",
+                        "on-surface-variant": "#45464d",
+                        "on-secondary-fixed": "#00174b",
+                        "on-error-container": "#93000a",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "tertiary-container": "#271901",
+                        "secondary": "#0051d5",
+                        "on-error": "#ffffff",
+                        "primary": "#000000",
+                        "on-tertiary-container": "#98805d",
+                        "secondary-fixed-dim": "#b4c5ff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#f6f3f5"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "grid-columns": "12",
+                        "xl": "32px",
+                        "sm": "8px",
+                        "margin": "24px",
+                        "gutter": "16px",
+                        "md": "16px",
+                        "base": "4px",
+                        "xs": "4px",
+                        "lg": "24px"
+                    },
+                    "fontFamily": {
+                        "status-badge": ["Public Sans"],
+                        "body-base": ["Inter"],
+                        "data-label": ["Public Sans"],
+                        "body-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "display-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "status-badge": ["11px", { "lineHeight": "12px", "fontWeight": "700" }],
+                        "body-base": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "data-label": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "display-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        /* Base styles to ensure consistency if tailwind resets are too aggressive */
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen flex flex-col md:flex-row antialiased overflow-hidden">
+<!-- ==================== SHARED COMPONENT: NavigationDrawer (Desktop) ==================== -->
+<aside class="hidden md:flex flex-col z-40 bg-white dark:bg-slate-900 h-screen w-64 border-r border-[#E2E8F0] dark:border-slate-800 flat no shadows font-inter text-sm tracking-wide text-[#0F172A] dark:text-slate-100 flex-shrink-0 transition-all duration-200 ease-in-out">
+<!-- Header -->
+<div class="p-6 border-b border-outline-variant flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-bold">
+                DA
+            </div>
+<div class="flex flex-col">
+<span class="font-data-label text-data-label text-[#0F172A] dark:text-slate-100">Dispatcher Alpha</span>
+<span class="font-body-sm text-body-sm text-slate-500 text-[11px]">Field Commander</span>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav class="flex-1 overflow-y-auto py-4">
+<ul class="space-y-1">
+<!-- ACTIVE TAB: Incident Tracking -->
+<li>
+<a class="bg-slate-100 dark:bg-slate-800 text-blue-700 dark:text-blue-400 border-l-4 border-blue-600 px-4 py-3 flex items-center gap-3 hover:bg-slate-50 dark:hover:bg-slate-800/50 cursor-pointer active:opacity-70" href="#">
+<span class="material-symbols-outlined">crisis_alert</span>
+<span class="font-semibold">Incident Tracking</span>
+</a>
+</li>
+<!-- INACTIVE TABS -->
+<li>
+<a class="text-slate-600 dark:text-slate-400 px-4 py-3 flex items-center gap-3 hover:bg-slate-50 dark:hover:bg-slate-800/50 cursor-pointer active:opacity-70" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span>Rescue Teams</span>
+</a>
+</li>
+<li>
+<a class="text-slate-600 dark:text-slate-400 px-4 py-3 flex items-center gap-3 hover:bg-slate-50 dark:hover:bg-slate-800/50 cursor-pointer active:opacity-70" href="#">
+<span class="material-symbols-outlined">monitoring</span>
+<span>Analytics Reports</span>
+</a>
+</li>
+<li>
+<a class="text-slate-600 dark:text-slate-400 px-4 py-3 flex items-center gap-3 hover:bg-slate-50 dark:hover:bg-slate-800/50 cursor-pointer active:opacity-70" href="#">
+<span class="material-symbols-outlined">fact_check</span>
+<span>Approval Workflows</span>
+</a>
+</li>
+<li>
+<a class="text-slate-600 dark:text-slate-400 px-4 py-3 flex items-center gap-3 hover:bg-slate-50 dark:hover:bg-slate-800/50 cursor-pointer active:opacity-70" href="#">
+<span class="material-symbols-outlined">manage_accounts</span>
+<span>User Management</span>
+</a>
+</li>
+<li>
+<a class="text-slate-600 dark:text-slate-400 px-4 py-3 flex items-center gap-3 hover:bg-slate-50 dark:hover:bg-slate-800/50 cursor-pointer active:opacity-70" href="#">
+<span class="material-symbols-outlined">history</span>
+<span>Audit Logs</span>
+</a>
+</li>
+</ul>
+</nav>
+</aside>
+<!-- Main Content Wrapper -->
+<div class="flex-1 flex flex-col min-w-0 h-screen overflow-hidden">
+<!-- ==================== SHARED COMPONENT: TopAppBar ==================== -->
+<!-- Note: Top/Bottom border removed per shell border ban, using subtle shadow instead -->
+<header class="flex justify-between items-center h-16 px-4 w-full bg-[#F8FAFC] dark:bg-slate-950 text-[#0F172A] dark:text-slate-100 font-inter antialiased tracking-tight docked full-width top-0 z-50 flat no shadows shadow-[0_4px_12px_rgba(0,0,0,0.02)] flex-shrink-0">
+<div class="flex items-center gap-4">
+<button class="md:hidden p-2 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors duration-150 rounded-full cursor-pointer active:opacity-70 flex items-center justify-center">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="text-xl font-bold text-[#0F172A] dark:text-white uppercase">Disaster Response MIS</h1>
+</div>
+<div class="flex items-center gap-2">
+<div class="hidden md:flex items-center gap-gutter mr-4">
+<div class="flex flex-col text-right">
+<span class="font-data-label text-data-label text-on-surface">SYSTEM STATUS</span>
+<span class="font-status-badge text-status-badge text-secondary flex items-center gap-1 justify-end"><span class="w-2 h-2 rounded-full bg-secondary block"></span> ONLINE</span>
+</div>
+</div>
+<button class="w-10 h-10 rounded-full bg-surface-container overflow-hidden hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors duration-150 cursor-pointer active:opacity-70 border border-outline-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant">person</span>
+</button>
+</div>
+</header>
+<!-- ==================== MAIN CANVAS (Incident Tracking Dashboard) ==================== -->
+<main class="flex-1 overflow-y-auto p-4 md:p-6 lg:p-margin bg-background relative z-0">
+<!-- Dashboard Header & Actions -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-margin">
+<div>
+<h2 class="font-display-lg text-display-lg text-on-background mb-1">Active Incidents</h2>
+<p class="font-body-base text-body-base text-on-surface-variant">Real-time situational awareness and resource deployment tracking.</p>
+</div>
+<div class="flex-shrink-0">
+<button class="w-full md:w-auto bg-secondary hover:bg-on-secondary-fixed text-on-secondary font-data-label text-data-label px-6 py-3 rounded-DEFAULT shadow-sm flex items-center justify-center gap-2 transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add_alert</span>
+                        REPORT NEW INCIDENT
+                    </button>
+</div>
+</div>
+<!-- KPI Bento Grid -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-gutter mb-margin">
+<!-- KPI 1 -->
+<div class="bg-surface border border-outline-variant rounded-lg p-4 flex flex-col justify-between">
+<div class="flex justify-between items-start mb-2">
+<span class="font-data-label text-data-label text-on-surface-variant">TOTAL ACTIVE</span>
+<span class="material-symbols-outlined text-outline">emergency</span>
+</div>
+<div class="font-display-lg text-display-lg text-on-surface">42</div>
+</div>
+<!-- KPI 2 -->
+<div class="bg-surface border border-outline-variant border-l-4 border-l-error rounded-lg p-4 flex flex-col justify-between relative overflow-hidden">
+<div class="absolute -right-4 -top-4 text-error opacity-5">
+<span class="material-symbols-outlined text-[100px]" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+<div class="flex justify-between items-start mb-2 relative z-10">
+<span class="font-data-label text-data-label text-error">CRITICAL SEVERITY</span>
+<span class="material-symbols-outlined text-error" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+<div class="font-display-lg text-display-lg text-on-surface relative z-10">08</div>
+</div>
+<!-- KPI 3 -->
+<div class="bg-surface border border-outline-variant border-l-4 border-l-secondary rounded-lg p-4 flex flex-col justify-between">
+<div class="flex justify-between items-start mb-2">
+<span class="font-data-label text-data-label text-on-surface-variant">TEAMS RESPONDING</span>
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">support_agent</span>
+</div>
+<div class="font-display-lg text-display-lg text-on-surface">24</div>
+</div>
+<!-- KPI 4 -->
+<div class="bg-surface border border-outline-variant border-l-4 border-l-tertiary-fixed rounded-lg p-4 flex flex-col justify-between">
+<div class="flex justify-between items-start mb-2">
+<span class="font-data-label text-data-label text-on-surface-variant">PENDING REVIEW</span>
+<span class="material-symbols-outlined text-on-tertiary-fixed-variant">hourglass_empty</span>
+</div>
+<div class="font-display-lg text-display-lg text-on-surface">10</div>
+</div>
+</div>
+<!-- Main Layout Grid (List + Map) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-margin">
+<!-- Left Column: Incident Feed -->
+<div class="lg:col-span-5 flex flex-col gap-4">
+<div class="flex items-center justify-between border-b border-outline-variant pb-2">
+<h3 class="font-headline-md text-headline-md text-on-background">Live Feed</h3>
+<button class="text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined">filter_list</span>
+</button>
+</div>
+<div class="flex flex-col gap-3">
+<!-- Incident Card 1 (Critical) -->
+<div class="bg-surface border border-outline-variant rounded-lg p-4 hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="flex justify-between items-start mb-3">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded bg-error-container text-on-error-container flex items-center justify-center">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">flood</span>
+</div>
+<div>
+<div class="font-data-label text-data-label text-on-surface">FLASH FLOOD</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Sector 7, Lower Valley</div>
+</div>
+</div>
+<span class="font-status-badge text-status-badge bg-error-container text-on-error-container px-2 py-1 rounded-sm uppercase tracking-widest">CRITICAL</span>
+</div>
+<div class="grid grid-cols-2 gap-2 mb-3">
+<div class="flex items-center gap-1 font-body-sm text-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">schedule</span> 12 mins ago
+                                </div>
+<div class="flex items-center gap-1 font-body-sm text-body-sm text-on-surface-variant justify-end">
+<span class="material-symbols-outlined text-[16px]">location_on</span> Coord: 45.2, -122.3
+                                </div>
+</div>
+<div class="flex justify-between items-center pt-3 border-t border-surface-variant">
+<span class="font-status-badge text-status-badge bg-secondary-fixed text-on-secondary-fixed-variant px-2 py-1 rounded-sm uppercase">RESPONDING</span>
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full bg-primary border border-surface text-white flex items-center justify-center text-[10px] font-bold">E1</div>
+<div class="w-6 h-6 rounded-full bg-tertiary-container border border-surface text-white flex items-center justify-center text-[10px] font-bold">R4</div>
+</div>
+</div>
+</div>
+<!-- Incident Card 2 (High) -->
+<div class="bg-surface border border-outline-variant rounded-lg p-4 hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="flex justify-between items-start mb-3">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded bg-tertiary-fixed text-on-tertiary-fixed-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+</div>
+<div>
+<div class="font-data-label text-data-label text-on-surface">INDUSTRIAL FIRE</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">ChemPlant North</div>
+</div>
+</div>
+<span class="font-status-badge text-status-badge bg-tertiary-fixed text-on-tertiary-fixed-variant px-2 py-1 rounded-sm uppercase tracking-widest">HIGH</span>
+</div>
+<div class="grid grid-cols-2 gap-2 mb-3">
+<div class="flex items-center gap-1 font-body-sm text-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">schedule</span> 28 mins ago
+                                </div>
+<div class="flex items-center gap-1 font-body-sm text-body-sm text-on-surface-variant justify-end">
+<span class="material-symbols-outlined text-[16px]">location_on</span> Coord: 45.4, -122.1
+                                </div>
+</div>
+<div class="flex justify-between items-center pt-3 border-t border-surface-variant">
+<span class="font-status-badge text-status-badge bg-surface-container-highest text-on-surface-variant px-2 py-1 rounded-sm uppercase">PENDING DEPLOY</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Awaiting HAZMAT</span>
+</div>
+</div>
+<!-- Incident Card 3 (Medium) -->
+<div class="bg-surface border border-outline-variant rounded-lg p-4 hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="flex justify-between items-start mb-3">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded bg-surface-container-highest text-on-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">home_repair_service</span>
+</div>
+<div>
+<div class="font-data-label text-data-label text-on-surface">STRUCTURAL DAMAGE</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Bridge 4A, Hwy 9</div>
+</div>
+</div>
+<span class="font-status-badge text-status-badge bg-surface-container-highest text-on-surface-variant px-2 py-1 rounded-sm uppercase tracking-widest">MEDIUM</span>
+</div>
+<div class="grid grid-cols-2 gap-2 mb-3">
+<div class="flex items-center gap-1 font-body-sm text-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">schedule</span> 1 hr ago
+                                </div>
+<div class="flex items-center gap-1 font-body-sm text-body-sm text-on-surface-variant justify-end">
+<span class="material-symbols-outlined text-[16px]">location_on</span> Coord: 45.1, -122.5
+                                </div>
+</div>
+<div class="flex justify-between items-center pt-3 border-t border-surface-variant">
+<span class="font-status-badge text-status-badge bg-secondary-fixed text-on-secondary-fixed-variant px-2 py-1 rounded-sm uppercase">RESPONDING</span>
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full bg-outline border border-surface text-white flex items-center justify-center text-[10px] font-bold">ENG</div>
+</div>
+</div>
+</div>
+</div>
+<button class="w-full mt-2 bg-surface hover:bg-surface-container-low text-on-surface font-data-label text-data-label px-4 py-3 border border-outline-variant rounded-DEFAULT transition-colors">
+                        LOAD MORE INCIDENTS
+                    </button>
+</div>
+<!-- Right Column: Interactive Map Component -->
+<div class="lg:col-span-7 relative flex flex-col h-[600px] lg:h-[auto] min-h-[600px]">
+<div class="sticky top-gutter flex-1 bg-surface border border-outline-variant rounded-lg overflow-hidden flex flex-col shadow-[0_4px_24px_rgba(0,0,0,0.03)]">
+<!-- Map Controls Header -->
+<div class="h-12 border-b border-outline-variant bg-surface-container-low flex items-center justify-between px-4">
+<span class="font-data-label text-data-label text-on-surface">TACTICAL OVERVIEW MAP</span>
+<div class="flex gap-2">
+<button class="w-8 h-8 flex items-center justify-center bg-surface border border-outline-variant rounded text-on-surface hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-sm">layers</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center bg-surface border border-outline-variant rounded text-on-surface hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-sm">zoom_in</span>
+</button>
+</div>
+</div>
+<!-- The Map Canvas -->
+<div class="relative flex-1 bg-surface-dim">
+<img alt="Tactical Map" class="w-full h-full object-cover opacity-80" data-alt="Dark themed satellite style map of a metropolitan area with subtle road overlays suitable for a tactical dashboard background" data-location="Metropolitan Region" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFxIRsg0EyJjv_ttcD_fgVDf7lbAfL4NP3fkDfuUikoYGxJ4R_2PIfeAeO0VuhqIlc4asiTW-_XK8UVtHlJklgsiZJDnBo7bWUsSUuZWmsptt7Aedtl0gLu1n0gwBxbQfFoCJVumwtHwwv4YD4XTkcNM8xUKO590qoJs96t4dwH-7AUYSBSTdUy6m_CqgyGUbEAJVlkUEBZQK8CcSkbhCAyZy5lCcc0Dsu90f0tGcxOx8IdFDherY5kDvv5HNIFpuEGyPRlhzB9TzZ"/>
+<!-- Map Overlays / Pins (Simulated) -->
+<!-- Critical Pin -->
+<div class="absolute top-[30%] left-[45%] flex flex-col items-center group cursor-pointer">
+<div class="bg-error text-white font-data-label text-[10px] px-2 py-0.5 rounded shadow-lg mb-1 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
+                                    Flash Flood - Sec 7
+                                </div>
+<div class="w-6 h-6 rounded-full bg-error border-2 border-white flex items-center justify-center shadow-md animate-pulse">
+<span class="material-symbols-outlined text-white text-[14px]" style="font-variation-settings: 'FILL' 1;">flood</span>
+</div>
+</div>
+<!-- High Pin -->
+<div class="absolute top-[60%] left-[25%] flex flex-col items-center group cursor-pointer">
+<div class="w-5 h-5 rounded-full bg-tertiary-fixed border-2 border-white flex items-center justify-center shadow-md">
+<span class="material-symbols-outlined text-on-tertiary-fixed-variant text-[12px]" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+</div>
+</div>
+<!-- Medium Pin -->
+<div class="absolute top-[45%] left-[70%] flex flex-col items-center group cursor-pointer">
+<div class="w-4 h-4 rounded-full bg-outline border-2 border-white flex items-center justify-center shadow-md"></div>
+</div>
+<!-- Map Legend Overlay -->
+<div class="absolute bottom-4 right-4 bg-surface/90 backdrop-blur-sm border border-outline-variant p-3 rounded shadow-lg">
+<div class="font-data-label text-data-label text-on-surface mb-2 border-b border-outline-variant pb-1">LEGEND</div>
+<div class="space-y-2">
+<div class="flex items-center gap-2 font-body-sm text-body-sm text-on-surface-variant text-[12px]">
+<div class="w-3 h-3 rounded-full bg-error border border-white"></div> Critical
+                                    </div>
+<div class="flex items-center gap-2 font-body-sm text-body-sm text-on-surface-variant text-[12px]">
+<div class="w-3 h-3 rounded-full bg-tertiary-fixed border border-white"></div> High
+                                    </div>
+<div class="flex items-center gap-2 font-body-sm text-body-sm text-on-surface-variant text-[12px]">
+<div class="w-3 h-3 rounded-full bg-outline border border-white"></div> Medium/Low
+                                    </div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Spacer for mobile bottom nav -->
+<div class="h-20 md:hidden"></div>
+</main>
+</div>
+<!-- ==================== SHARED COMPONENT: BottomNavBar (Mobile Only) ==================== -->
+<!-- Note: Top/Bottom border removed per shell border ban, using shadow for separation -->
+<nav class="md:hidden fixed bottom-0 w-full flex justify-around items-center h-16 px-2 pb-safe bg-white dark:bg-slate-900 text-blue-700 dark:text-blue-400 font-inter text-[10px] font-bold uppercase tracking-widest docked full-width z-50 flat no shadows shadow-[0_-4px_12px_rgba(0,0,0,0.05)]">
+<!-- ACTIVE TAB: Incidents -->
+<a class="flex flex-col items-center justify-center bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 rounded-lg py-1 px-3 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">emergency</span>
+<span>Incidents</span>
+</a>
+<!-- INACTIVE TABS -->
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 py-1 px-3 hover:text-blue-600 dark:hover:text-blue-300 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined mb-1">support_agent</span>
+<span>Teams</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 py-1 px-3 hover:text-blue-600 dark:hover:text-blue-300 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined mb-1">location_on</span>
+<span>Map</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 py-1 px-3 hover:text-blue-600 dark:hover:text-blue-300 active:scale-95 transition-transform relative" href="#">
+<span class="material-symbols-outlined mb-1">notification_important</span>
+<span>Alerts</span>
+<!-- Notification dot -->
+<span class="absolute top-1 right-2 w-2 h-2 bg-error rounded-full border border-white"></span>
+</a>
+</nav>
+</body></html>
