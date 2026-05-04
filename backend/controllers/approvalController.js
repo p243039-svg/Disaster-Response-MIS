@@ -261,11 +261,28 @@ const getApprovalSummary = async (req, res) => {
     const result = await pool.request().query(`
       SELECT 
         (SELECT COUNT(*) FROM ApprovalRequests WHERE status = 'Pending') as pending,
-        (SELECT COUNT(*) FROM ApprovalRequests WHERE status = 'Approved' AND responded_at >= DATEADD(day, -1, GETDATE())) as approved_24h,
-        (SELECT COUNT(*) FROM ApprovalRequests WHERE status = 'Rejected' AND responded_at >= DATEADD(day, -1, GETDATE())) as rejected_24h,
-        (SELECT COUNT(*) FROM ApprovalRequests WHERE status = 'Pending' AND (request_type = 'Resource' OR request_note LIKE '%URGENT%')) as urgent
+        (SELECT COUNT(*) FROM ApprovalRequests WHERE status = 'Approved') as approved_total,
+        (SELECT COUNT(*) FROM ApprovalRequests WHERE status = 'Rejected') as rejected_total,
+        (SELECT COUNT(*) FROM ApprovalRequests WHERE status = 'Pending' AND (request_type IN ('Resource', 'ResourceRequest') OR request_note LIKE '%URGENT%')) as urgent
     `);
-    res.json(result.recordset[0]);
+
+    const byType = await pool.request().query(`
+      SELECT request_type, COUNT(*) as count FROM ApprovalRequests GROUP BY request_type
+    `);
+
+    const timeSeries = await pool.request().query(`
+      SELECT CAST(created_at AS DATE) as date, COUNT(*) as count 
+      FROM ApprovalRequests 
+      WHERE created_at >= DATEADD(day, -14, GETDATE())
+      GROUP BY CAST(created_at AS DATE)
+      ORDER BY date ASC
+    `);
+
+    res.json({
+      ...result.recordset[0],
+      byType: byType.recordset,
+      timeSeries: timeSeries.recordset
+    });
   } catch (err) {
     res.status(500).json({ message: 'Error fetching approval summary.' });
   }

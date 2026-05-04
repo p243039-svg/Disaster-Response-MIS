@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import API from '../../services/api';
 
-const DeploymentApprovals = () => {
+const DeploymentApprovals = ({ embedded = false }) => {
   const [requests, setRequests] = useState([]);
   const [availableTeams, setAvailableTeams] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -38,7 +38,6 @@ const DeploymentApprovals = () => {
       setApprovingReq(null);
       setSelectedTeam('');
       fetchData();
-      alert('Deployment approved! Team has been assigned.');
     } catch (err) {
       alert('Approval failed: ' + (err.response?.data?.message || 'Server error'));
     } finally { setProcessing(false); }
@@ -54,96 +53,93 @@ const DeploymentApprovals = () => {
       setRejectingReq(null);
       setRejectionNote('');
       fetchData();
-      alert('Deployment request rejected.');
     } catch (err) {
       alert('Rejection failed');
     } finally { setProcessing(false); }
   };
 
   if (loading) return (
-    <div className="flex flex-col items-center justify-center min-h-[60vh] gap-4">
-      <div className="w-12 h-12 border-4 border-slate-200 border-t-amber-500 rounded-full animate-spin"></div>
-      <p className="text-slate-500 font-medium animate-pulse">Loading Deployment Queue...</p>
+    <div className="flex flex-col items-center justify-center min-h-[40vh] gap-4">
+      <div className="w-10 h-10 border-4 border-white/5 border-t-amber-500 rounded-full animate-spin"></div>
+      <p className="text-slate-400 font-black uppercase tracking-[0.2em] text-[9px] animate-pulse">Syncing Deployment Queue...</p>
     </div>
   );
 
   return (
-    <div className="space-y-8 max-w-[1600px] mx-auto w-full animate-in fade-in duration-500 py-6">
-      {/* Header */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center bg-slate-900 p-8 rounded-2xl shadow-xl relative overflow-hidden text-white">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-amber-500 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/2 opacity-20 pointer-events-none"></div>
-        <span className="material-symbols-outlined absolute left-0 bottom-0 text-[180px] text-white opacity-5 -translate-x-1/4 translate-y-1/4 pointer-events-none">approval</span>
-        
-        <div className="relative z-10">
-          <p className="text-[10px] text-amber-400 font-bold uppercase tracking-widest mb-1">Strategic Allocation</p>
-          <h1 className="text-xl font-black tracking-tight">Deployment Approvals</h1>
-          <p className="text-slate-400 font-medium mt-1 text-sm">Manage pending field personnel dispatch requests</p>
+    <div className={`space-y-6 animate-in fade-in duration-500 ${embedded ? '' : 'max-w-[1600px] mx-auto w-full py-6'}`}>
+      
+      {!embedded && (
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-center bg-slate-950 p-8 rounded-2xl shadow-2xl relative overflow-hidden text-white border border-white/5">
+          <div className="absolute top-0 right-0 w-96 h-96 bg-amber-500 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/2 opacity-10 pointer-events-none"></div>
+          <div className="relative z-10">
+            <p className="text-[10px] text-amber-400 font-black uppercase tracking-[0.2em] mb-1">Strategic Oversight</p>
+            <h1 className="text-xl font-black tracking-tight uppercase">Deployment Authorizations</h1>
+            <p className="text-slate-400 font-bold mt-1 text-xs uppercase tracking-widest opacity-80">Pending Field Asset Requests</p>
+          </div>
         </div>
-      </div>
+      )}
 
       {/* Requests Table */}
-      <div className="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden flex flex-col">
+      <div className="bg-slate-900/40 border border-white/5 rounded-2xl overflow-hidden backdrop-blur-md">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-slate-50 border-b border-slate-200">
-                <th className="py-4 px-6 text-[11px] font-bold text-slate-500 uppercase tracking-widest">Requester</th>
-                <th className="py-4 px-6 text-[11px] font-bold text-slate-500 uppercase tracking-widest">Incident Location</th>
-                <th className="py-4 px-6 text-[11px] font-bold text-slate-500 uppercase tracking-widest">Reason for Extra Team</th>
-                <th className="py-4 px-6 text-[11px] font-bold text-slate-500 uppercase tracking-widest">Requested At</th>
-                <th className="py-4 px-6 text-[11px] font-bold text-slate-500 uppercase tracking-widest text-right">Actions</th>
+              <tr className="bg-black/40 border-b border-white/5">
+                <th className="py-5 px-6 text-[10px] font-black text-slate-500 uppercase tracking-widest">Field Officer</th>
+                <th className="py-5 px-6 text-[10px] font-black text-slate-500 uppercase tracking-widest">Incident Zone</th>
+                <th className="py-5 px-6 text-[10px] font-black text-slate-500 uppercase tracking-widest">Strategic Reason</th>
+                <th className="py-5 px-6 text-[10px] font-black text-slate-500 uppercase tracking-widest">Timestamp</th>
+                <th className="py-5 px-6 text-[10px] font-black text-slate-500 uppercase tracking-widest text-right">Operational Status</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-white/5">
               {requests.map((r) => (
-                <tr key={r.req_id} className="hover:bg-slate-50 transition-colors">
-                  <td className="py-4 px-6">
+                <tr key={r.req_id} className="hover:bg-white/5 transition-colors group">
+                  <td className="py-5 px-6">
                     <div className="flex items-center gap-4">
-                        <div className="w-10 h-10 rounded-full bg-slate-900 text-white flex items-center justify-center font-black text-sm shadow-sm">
+                        <div className="w-9 h-9 rounded-xl bg-white/5 border border-white/10 text-white flex items-center justify-center font-black text-xs uppercase shadow-inner">
                             {r.requested_by_name?.charAt(0)}
                         </div>
                         <div>
-                            <p className="text-sm font-bold text-slate-800">{r.requested_by_name}</p>
-                            <p className="text-[10px] font-black tracking-widest text-slate-400 uppercase mt-0.5">Field Officer</p>
+                            <p className="text-[11px] font-black text-white uppercase tracking-widest">{r.requested_by_name}</p>
+                            <p className="text-[9px] font-black tracking-widest text-slate-500 uppercase mt-0.5">Tactical Comms</p>
                         </div>
                     </div>
                   </td>
-                  <td className="py-4 px-6">
-                    <div className="text-sm font-black text-slate-700">{r.location}</div>
-                    <div className="text-[10px] font-bold tracking-widest text-slate-400 uppercase mt-0.5">{r.disaster_type}</div>
+                  <td className="py-5 px-6">
+                    <div className="text-[11px] font-black text-white uppercase tracking-widest">{r.location}</div>
+                    <div className="text-[9px] font-black tracking-widest text-blue-400 uppercase mt-1 opacity-70">{r.disaster_type}</div>
                   </td>
-                  <td className="py-4 px-6">
-                    <p className="text-sm text-slate-600 font-medium italic max-w-md line-clamp-2">"{r.request_note}"</p>
+                  <td className="py-5 px-6">
+                    <p className="text-xs text-slate-400 font-bold italic max-w-md line-clamp-2">"{r.request_note}"</p>
                   </td>
-                  <td className="py-4 px-6">
-                    <div className="text-sm font-bold text-slate-600">
+                  <td className="py-5 px-6">
+                    <div className="text-[11px] font-black text-white uppercase tracking-widest">
                       {new Date(r.created_at).toLocaleDateString([], { month: 'short', day: 'numeric' })}
                     </div>
-                    <div className="text-[11px] font-bold text-slate-400 tracking-widest mt-0.5">
+                    <div className="text-[9px] font-black text-slate-500 tracking-widest mt-1 uppercase">
                       {new Date(r.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                     </div>
                   </td>
-                  <td className="py-4 px-6 text-right">
+                  <td className="py-5 px-6 text-right">
                     <div className="flex justify-end gap-2">
                         <button 
                           onClick={() => setApprovingReq(r)}
-                          className="px-4 py-2 bg-emerald-500 hover:bg-emerald-600 text-white font-black text-[10px] uppercase tracking-widest rounded-lg transition-all shadow-sm shadow-emerald-500/20"
-                        >APPROVE</button>
+                          className="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-black text-[9px] uppercase tracking-widest rounded-xl transition-all shadow-lg shadow-emerald-600/20"
+                        >Approve</button>
                         <button 
                           onClick={() => setRejectingReq(r)}
-                          className="px-4 py-2 bg-white border border-red-200 text-red-600 hover:bg-red-50 hover:border-red-300 font-black text-[10px] uppercase tracking-widest rounded-lg transition-all"
-                        >REJECT</button>
+                          className="px-4 py-2 bg-white/5 border border-red-500/30 text-red-400 hover:bg-red-500/10 hover:border-red-500 font-black text-[9px] uppercase tracking-widest rounded-xl transition-all"
+                        >Reject</button>
                     </div>
                   </td>
                 </tr>
               ))}
               {requests.length === 0 && (
                 <tr>
-                    <td colSpan={5} className="py-16 text-center">
-                        <div className="w-16 h-16 bg-slate-50 rounded-full flex items-center justify-center mx-auto mb-3 border border-slate-100">
-                           <span className="material-symbols-outlined text-slate-300 text-3xl">check_circle</span>
-                        </div>
-                        <p className="text-slate-500 font-medium">No pending deployment requests from the field.</p>
+                    <td colSpan={5} className="py-20 text-center">
+                        <span className="material-symbols-outlined text-slate-700 text-6xl mb-4">verified_user</span>
+                        <p className="text-slate-500 font-black uppercase tracking-[0.2em] text-[10px]">Strategic Queue Cleared</p>
                     </td>
                 </tr>
               )}
@@ -154,45 +150,47 @@ const DeploymentApprovals = () => {
 
       {/* Approval Modal (Team Selection) */}
       {approvingReq && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="bg-white max-w-md w-full rounded-3xl relative animate-in zoom-in-95 duration-200 shadow-2xl border border-slate-200">
-            <button onClick={() => setApprovingReq(null)} className="absolute right-6 top-6 w-8 h-8 flex items-center justify-center rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 transition-colors">
-              <span className="material-symbols-outlined text-[18px]">close</span>
-            </button>
-            <div className="p-8 space-y-6">
-                <div className="text-center">
-                    <div className="w-20 h-20 bg-emerald-50 text-emerald-500 rounded-full flex items-center justify-center mx-auto mb-4 border border-emerald-100 shadow-sm">
-                        <span className="material-symbols-outlined text-4xl">verified_user</span>
-                    </div>
-                    <h3 className="text-2xl font-black text-slate-800 tracking-tight">Approve Deployment</h3>
-                    <p className="text-[11px] text-slate-400 uppercase tracking-widest font-bold mt-1">Select a rescue unit to dispatch to {approvingReq.location}.</p>
-                </div>
+        <div className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md animate-in fade-in duration-200">
+          <div className="bg-[#0f172a] max-w-md w-full rounded-3xl relative animate-in zoom-in-95 duration-200 shadow-2xl border border-white/10 overflow-hidden">
+            <div className="bg-emerald-600 p-8 relative overflow-hidden">
+               <div className="absolute top-0 right-0 w-32 h-32 bg-white rounded-full blur-3xl opacity-20 -mr-16 -mt-16"></div>
+               <div className="relative z-10 flex justify-between items-start text-white">
+                  <div>
+                    <p className="text-[10px] text-emerald-100 font-black uppercase tracking-[0.2em] mb-1">Authorization Hub</p>
+                    <h3 className="text-2xl font-black tracking-tight">Dispatch Authorization</h3>
+                    <p className="text-[11px] text-emerald-100 font-black uppercase tracking-widest mt-1 opacity-80">Zone: {approvingReq.location}</p>
+                  </div>
+                  <button onClick={() => setApprovingReq(null)} className="hover:rotate-90 transition-transform">
+                    <span className="material-symbols-outlined">close</span>
+                  </button>
+               </div>
+            </div>
 
-                <div className="space-y-3 pt-2">
-                    <label className="block text-[11px] font-bold uppercase tracking-widest text-slate-500 mb-2">Available Rescue Teams</label>
+            <div className="p-8 space-y-6">
+                <div className="space-y-3">
+                    <label className="block text-[10px] font-black uppercase tracking-widest text-slate-400 pl-1">Assign Tactical Unit</label>
                     <select 
                       value={selectedTeam}
                       onChange={e => setSelectedTeam(e.target.value)}
-                      className="w-full border border-slate-200 bg-slate-50 p-3.5 rounded-xl text-sm font-bold text-slate-700 focus:outline-none focus:border-emerald-400 focus:ring-1 focus:ring-emerald-400 transition-all"
+                      className="w-full bg-white/5 border border-white/10 p-4 rounded-xl text-sm font-bold text-white focus:outline-none focus:border-emerald-500 transition-all appearance-none"
                     >
-                        <option value="">Select Team...</option>
+                        <option value="" className="bg-slate-900">SELECT READY UNIT...</option>
                         {availableTeams.map(t => (
-                            <option key={t.team_id} value={t.team_id}>{t.team_name} ({t.team_type} - {t.current_location || 'Base'})</option>
+                            <option key={t.team_id} value={t.team_id} className="bg-slate-900">
+                               {t.team_name} ({t.team_type} - {t.current_location || 'BASE'})
+                            </option>
                         ))}
                     </select>
-                    {availableTeams.length === 0 && <p className="text-red-500 text-[11px] font-black tracking-widest uppercase mt-2">No teams currently available for dispatch.</p>}
+                    {availableTeams.length === 0 && <p className="text-red-500 text-[10px] font-black tracking-widest uppercase mt-2">Zero tactical units available for deployment.</p>}
                 </div>
 
-                <div className="flex gap-4 pt-4 border-t border-slate-100">
-                    <button onClick={() => setApprovingReq(null)} className="px-6 py-3 bg-white border border-slate-200 text-slate-600 font-bold text-xs uppercase tracking-widest rounded-xl hover:bg-slate-50 transition-all flex-1">Cancel</button>
-                    <button 
-                      disabled={!selectedTeam || processing}
-                      onClick={handleApprove}
-                      className="px-6 py-3 bg-emerald-500 hover:bg-emerald-600 text-white font-black text-xs uppercase tracking-widest rounded-xl transition-all shadow-lg shadow-emerald-500/20 hover:-translate-y-0.5 flex-1 disabled:opacity-50 disabled:hover:translate-y-0"
-                    >
-                        {processing ? 'DISPATCHING...' : 'CONFIRM & DISPATCH'}
-                    </button>
-                </div>
+                <button 
+                  disabled={!selectedTeam || processing}
+                  onClick={handleApprove}
+                  className="w-full px-6 py-4 bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs uppercase tracking-widest rounded-xl transition-all shadow-lg shadow-emerald-600/20"
+                >
+                    {processing ? 'AUTHORIZING...' : 'CONFIRM STRATEGIC DEPLOYMENT'}
+                </button>
             </div>
           </div>
         </div>
@@ -200,40 +198,40 @@ const DeploymentApprovals = () => {
 
       {/* Rejection Modal */}
       {rejectingReq && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="bg-white max-w-md w-full rounded-3xl relative animate-in zoom-in-95 duration-200 shadow-2xl border border-slate-200">
-            <button onClick={() => setRejectingReq(null)} className="absolute right-6 top-6 w-8 h-8 flex items-center justify-center rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 transition-colors">
-              <span className="material-symbols-outlined text-[18px]">close</span>
-            </button>
-            <div className="p-8 space-y-6">
-                <div className="text-center">
-                    <div className="w-20 h-20 bg-red-50 text-red-500 rounded-full flex items-center justify-center mx-auto mb-4 border border-red-100 shadow-sm">
-                        <span className="material-symbols-outlined text-4xl">block</span>
-                    </div>
-                    <h3 className="text-2xl font-black text-slate-800 tracking-tight">Reject Request</h3>
-                    <p className="text-[11px] text-slate-400 uppercase tracking-widest font-bold mt-1">Provide a reason for denying this deployment request.</p>
-                </div>
+        <div className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md animate-in fade-in duration-200">
+          <div className="bg-[#0f172a] max-w-md w-full rounded-3xl relative animate-in zoom-in-95 duration-200 shadow-2xl border border-white/10 overflow-hidden">
+            <div className="bg-red-600 p-8 relative overflow-hidden">
+               <div className="absolute top-0 right-0 w-32 h-32 bg-white rounded-full blur-3xl opacity-20 -mr-16 -mt-16"></div>
+               <div className="relative z-10 flex justify-between items-start text-white">
+                  <div>
+                    <p className="text-[10px] text-red-100 font-black uppercase tracking-[0.2em] mb-1">Strategic Denial</p>
+                    <h3 className="text-2xl font-black tracking-tight">Deny Deployment</h3>
+                    <p className="text-[11px] text-red-100 font-black uppercase tracking-widest mt-1 opacity-80">Zone: {rejectingReq.location}</p>
+                  </div>
+                  <button onClick={() => setRejectingReq(null)} className="hover:rotate-90 transition-transform">
+                    <span className="material-symbols-outlined">close</span>
+                  </button>
+               </div>
+            </div>
 
-                <div className="space-y-3 pt-2">
-                    <label className="block text-[11px] font-bold uppercase tracking-widest text-slate-500 mb-2">Rejection Reason</label>
+            <div className="p-8 space-y-6">
+                <div className="space-y-3">
+                    <label className="block text-[10px] font-black uppercase tracking-widest text-slate-400 pl-1">Justification Protocol</label>
                     <textarea 
                       value={rejectionNote}
                       onChange={e => setRejectionNote(e.target.value)}
-                      className="w-full border border-slate-200 bg-slate-50 p-4 rounded-xl text-sm font-bold text-slate-700 focus:outline-none focus:border-red-400 focus:ring-1 focus:ring-red-400 transition-all h-32 resize-none placeholder:text-slate-400"
-                      placeholder="e.g. Current resources are allocated to critical zones. Monitor and re-request in 2 hours."
+                      className="w-full bg-white/5 border border-white/10 p-4 rounded-xl text-sm font-bold text-white focus:outline-none focus:border-red-500 transition-all h-32 resize-none placeholder:text-slate-600"
+                      placeholder="ENTER STRATEGIC DENIAL REASON..."
                     />
                 </div>
 
-                <div className="flex gap-4 pt-4 border-t border-slate-100">
-                    <button onClick={() => setRejectingReq(null)} className="px-6 py-3 bg-white border border-slate-200 text-slate-600 font-bold text-xs uppercase tracking-widest rounded-xl hover:bg-slate-50 transition-all flex-1">Cancel</button>
-                    <button 
-                      disabled={!rejectionNote || processing}
-                      onClick={handleReject}
-                      className="px-6 py-3 bg-red-500 hover:bg-red-600 text-white font-black text-xs uppercase tracking-widest rounded-xl transition-all shadow-lg shadow-red-500/20 hover:-translate-y-0.5 flex-1 disabled:opacity-50 disabled:hover:translate-y-0"
-                    >
-                        {processing ? 'REJECTING...' : 'CONFIRM REJECTION'}
-                    </button>
-                </div>
+                <button 
+                  disabled={!rejectionNote || processing}
+                  onClick={handleReject}
+                  className="w-full px-6 py-4 bg-red-600 hover:bg-red-500 text-white font-black text-xs uppercase tracking-widest rounded-xl transition-all shadow-lg shadow-red-600/20"
+                >
+                    {processing ? 'DENYING...' : 'CONFIRM DENIAL'}
+                </button>
             </div>
           </div>
         </div>
@@ -241,4 +239,5 @@ const DeploymentApprovals = () => {
     </div>
   );
 };
+
 export default DeploymentApprovals;

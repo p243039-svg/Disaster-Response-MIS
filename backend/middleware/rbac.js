@@ -21,6 +21,7 @@ const rolePermissions = {
     'warehouses:read', 'warehouses:create',
     'allocations:read', 'allocations:create',
     'approvals:read', 'approvals:approve',
+    'emergency:read',
     'alerts:read',
     'reports:read'
   ],
@@ -47,16 +48,24 @@ const authorize = (...requiredPermissions) => {
         return res.status(403).json({ message: 'Access denied. No role assigned.' });
       }
 
-      const permissions = rolePermissions[userRole];
+      // Normalize role names for lookup
+      const normalizedRole = Object.keys(rolePermissions).find(
+        key => key.toLowerCase() === userRole.replace(/\s+/g, '').toLowerCase()
+      );
+
+      const permissions = rolePermissions[normalizedRole];
 
       if (!permissions) {
-        return res.status(403).json({ message: 'Access denied. Unknown role.' });
+        console.error(`[RBAC Error] Role not found: "${userRole}" (Normalized: "${normalizedRole}")`);
+        return res.status(403).json({ message: `Access denied. Unknown role: ${userRole}` });
       }
 
       // Admin has full access
       if (permissions.includes('all')) {
         return next();
       }
+
+      console.log(`[RBAC Debug] User: ${req.user.email}, Role: ${userRole}, Required: ${requiredPermissions}`);
 
       // Check if user has at least one of the required permissions
       const hasPermission = requiredPermissions.some(p => permissions.includes(p));

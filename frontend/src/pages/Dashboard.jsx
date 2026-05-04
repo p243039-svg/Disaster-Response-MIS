@@ -7,6 +7,7 @@ const Dashboard = () => {
   const { user } = useAuth();
 
   // Redirect based on role
+  if (user?.role === 'Admin') return <Navigate to="/admin/dashboard" replace />;
   if (user?.role === 'FinanceOfficer') return <Navigate to="/finance/dashboard" replace />;
   if (user?.role === 'WarehouseManager') return <Navigate to="/warehouse/dashboard" replace />;
   if (user?.role === 'FieldOfficer') return <Navigate to="/field/dashboard" replace />;
@@ -66,90 +67,94 @@ const Dashboard = () => {
 
       {/* High-Level KPIs */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-        <div className="bg-surface border border-outline-variant p-6 rounded-sm shadow-sm hover:shadow-md transition-all group">
-          <div className="flex justify-between items-start mb-4">
-            <span className="material-symbols-outlined text-secondary text-[32px]">emergency</span>
-            <span className="text-[10px] font-bold text-secondary uppercase bg-secondary/10 px-2 py-1 rounded-full">Total</span>
+        <div className="bg-slate-900 border border-white/5 p-8 rounded-3xl shadow-xl hover:border-white/10 transition-all group">
+          <div className="flex justify-between items-start mb-6">
+            <span className="material-symbols-outlined text-blue-500 text-[32px]">emergency</span>
+            <span className="text-[10px] font-black text-blue-500 uppercase bg-blue-500/10 px-3 py-1 rounded-full border border-blue-500/20">Total</span>
           </div>
-          <p className="text-2xl font-black text-on-surface tracking-tight">{stats.incidents}</p>
-          <p className="text-[10px] font-bold text-on-surface-variant uppercase mt-1 tracking-widest">Active Incidents</p>
+          <p className="text-3xl font-black text-white tracking-tighter">{stats.incidents}</p>
+          <p className="text-[10px] font-black text-slate-500 uppercase mt-2 tracking-widest">Active Incidents</p>
         </div>
 
-        <div className="bg-surface border border-outline-variant p-6 rounded-sm shadow-sm hover:shadow-md transition-all">
-          <div className="flex justify-between items-start mb-4">
-            <span className="material-symbols-outlined text-error text-[32px]">warning</span>
-            <span className="text-[10px] font-bold text-error uppercase bg-error/10 px-2 py-1 rounded-full">Urgent</span>
+        <div className="bg-slate-900 border border-white/5 p-8 rounded-3xl shadow-xl hover:border-white/10 transition-all">
+          <div className="flex justify-between items-start mb-6">
+            <span className="material-symbols-outlined text-red-500 text-[32px]">warning</span>
+            <span className="text-[10px] font-black text-red-500 uppercase bg-red-500/10 px-3 py-1 rounded-full border border-red-500/20">Urgent</span>
           </div>
-          <p className="text-2xl font-black text-error tracking-tight">{stats.critical}</p>
-          <p className="text-[10px] font-bold text-on-surface-variant uppercase mt-1 tracking-widest">Critical Priority</p>
+          <p className="text-3xl font-black text-red-500 tracking-tighter">{stats.critical}</p>
+          <p className="text-[10px] font-black text-slate-500 uppercase mt-2 tracking-widest">Critical Priority</p>
         </div>
 
-        <div className="bg-surface border border-outline-variant p-6 rounded-sm shadow-sm hover:shadow-md transition-all">
-          <div className="flex justify-between items-start mb-4">
-            <span className="material-symbols-outlined text-emerald-600 text-[32px]">groups</span>
-            <span className="text-[10px] font-bold text-emerald-600 uppercase bg-emerald-50/50 px-2 py-1 rounded-full">Deployed</span>
+        <div className="bg-slate-900 border border-white/5 p-8 rounded-3xl shadow-xl hover:border-white/10 transition-all">
+          <div className="flex justify-between items-start mb-6">
+            <span className="material-symbols-outlined text-emerald-500 text-[32px]">groups</span>
+            <span className="text-[10px] font-black text-emerald-500 uppercase bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/20">Deployed</span>
           </div>
-          <p className="text-2xl font-black text-on-surface tracking-tight">{stats.teams}</p>
-          <p className="text-[10px] font-bold text-on-surface-variant uppercase mt-1 tracking-widest">Rescue Units</p>
+          <p className="text-3xl font-black text-white tracking-tighter">{stats.teams}</p>
+          <p className="text-[10px] font-black text-slate-500 uppercase mt-2 tracking-widest">Rescue Units</p>
         </div>
 
-        <div className="bg-surface border border-outline-variant p-6 rounded-sm shadow-sm hover:shadow-md transition-all">
-          <div className="flex justify-between items-start mb-4">
-            <span className="material-symbols-outlined text-amber-600 text-[32px]">domain</span>
-            <span className="text-[10px] font-bold text-amber-600 uppercase bg-amber-50/50 px-2 py-1 rounded-full">Facilities</span>
+        <div className="bg-slate-900 border border-white/5 p-8 rounded-3xl shadow-xl hover:border-white/10 transition-all">
+          <div className="flex justify-between items-start mb-6">
+            <span className="material-symbols-outlined text-amber-500 text-[32px]">domain</span>
+            <span className="text-[10px] font-black text-amber-500 uppercase bg-amber-500/10 px-3 py-1 rounded-full border border-amber-500/20">Facilities</span>
           </div>
-          <p className="text-2xl font-black text-on-surface tracking-tight">{stats.hospitals}</p>
-          <p className="text-[10px] font-bold text-on-surface-variant uppercase mt-1 tracking-widest">Medical Centers</p>
+          <p className="text-3xl font-black text-white tracking-tighter">{stats.hospitals}</p>
+          <p className="text-[10px] font-black text-slate-500 uppercase mt-2 tracking-widest">Medical Centers</p>
         </div>
       </div>
 
       {/* Module Quick Access */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        <div className="bg-surface-container-lowest border border-outline-variant p-8 rounded-sm shadow-sm">
-          <h3 className="text-headline-sm mb-6 flex items-center gap-3">
-            <span className="material-symbols-outlined text-secondary">explore</span>
+        <div className="bg-slate-900/40 border border-white/5 p-10 rounded-3xl shadow-xl backdrop-blur-md">
+          <h3 className="text-xl font-black mb-8 flex items-center gap-3 uppercase tracking-tighter">
+            <span className="w-2 h-8 bg-blue-600 rounded-full"></span>
             Quick Navigation
           </h3>
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-2 gap-6">
             {user?.role === 'EmergencyOperator' && (
-              <a href="/operator/dashboard" className="p-4 bg-surface-container hover:bg-secondary/5 border border-outline-variant rounded-sm transition-all text-center">
-                <span className="material-symbols-outlined block mb-2 text-secondary">emergency_home</span>
-                <span className="text-[11px] font-bold uppercase">Operator Center</span>
+              <a href="/operator/dashboard" className="p-6 bg-white/5 hover:bg-blue-600 hover:text-white border border-white/10 rounded-2xl transition-all text-center group">
+                <span className="material-symbols-outlined block mb-3 text-blue-500 group-hover:text-white text-[32px]">emergency_home</span>
+                <span className="text-[11px] font-black uppercase tracking-widest">Operator Center</span>
               </a>
             )}
-            <a href="/teams" className="p-4 bg-surface-container hover:bg-secondary/5 border border-outline-variant rounded-sm transition-all text-center">
-              <span className="material-symbols-outlined block mb-2 text-secondary">settings_input_antenna</span>
-              <span className="text-[11px] font-bold uppercase">Field Teams</span>
+            <a href="/teams" className="p-6 bg-white/5 hover:bg-blue-600 hover:text-white border border-white/10 rounded-2xl transition-all text-center group">
+              <span className="material-symbols-outlined block mb-3 text-blue-500 group-hover:text-white text-[32px]">settings_input_antenna</span>
+              <span className="text-[11px] font-black uppercase tracking-widest">Field Teams</span>
             </a>
-            <a href="/hospital" className="p-4 bg-surface-container hover:bg-secondary/5 border border-outline-variant rounded-sm transition-all text-center">
-              <span className="material-symbols-outlined block mb-2 text-secondary">local_hospital</span>
-              <span className="text-[11px] font-bold uppercase">Hospital Status</span>
+            <a href="/hospital" className="p-6 bg-white/5 hover:bg-blue-600 hover:text-white border border-white/10 rounded-2xl transition-all text-center group">
+              <span className="material-symbols-outlined block mb-3 text-blue-500 group-hover:text-white text-[32px]">local_hospital</span>
+              <span className="text-[11px] font-black uppercase tracking-widest">Hospital Status</span>
             </a>
-            <a href="/reports" className="p-4 bg-surface-container hover:bg-secondary/5 border border-outline-variant rounded-sm transition-all text-center">
-              <span className="material-symbols-outlined block mb-2 text-secondary">analytics</span>
-              <span className="text-[11px] font-bold uppercase">View Reports</span>
+            <a href="/reports" className="p-6 bg-white/5 hover:bg-blue-600 hover:text-white border border-white/10 rounded-2xl transition-all text-center group">
+              <span className="material-symbols-outlined block mb-3 text-blue-500 group-hover:text-white text-[32px]">analytics</span>
+              <span className="text-[11px] font-black uppercase tracking-widest">View Reports</span>
             </a>
           </div>
         </div>
 
-        <div className="bg-surface-container-lowest border border-outline-variant p-8 rounded-sm shadow-sm">
-          <h3 className="text-headline-sm mb-6 flex items-center gap-3">
-            <span className="material-symbols-outlined text-secondary">notifications_active</span>
+        <div className="bg-slate-900/40 border border-white/5 p-10 rounded-3xl shadow-xl backdrop-blur-md">
+          <h3 className="text-xl font-black mb-8 flex items-center gap-3 uppercase tracking-tighter">
+            <span className="w-2 h-8 bg-red-600 rounded-full"></span>
             System Broadcasts
           </h3>
-          <div className="space-y-4">
-            <div className="flex gap-4 p-4 bg-error-container/10 border-l-4 border-error rounded-r-sm">
-              <span className="material-symbols-outlined text-error">campaign</span>
+          <div className="space-y-6">
+            <div className="flex gap-6 p-6 bg-red-500/5 border border-red-500/20 rounded-2xl group hover:bg-red-500/10 transition-all">
+              <div className="w-12 h-12 bg-red-500/20 rounded-xl flex items-center justify-center text-red-500 flex-shrink-0 border border-red-500/30">
+                <span className="material-symbols-outlined text-[24px]">campaign</span>
+              </div>
               <div>
-                <p className="text-body-sm font-bold text-on-surface">Regional Alert: Monsoon Rainfall</p>
-                <p className="text-[11px] text-on-surface-variant">High probability of flash flooding in Sector 7. All units on standby.</p>
+                <p className="text-[13px] font-black text-white uppercase tracking-tight">Regional Alert: Monsoon Rainfall</p>
+                <p className="text-[11px] text-slate-400 mt-1 leading-relaxed">High probability of flash flooding in Sector 7. All units on standby for immediate deployment.</p>
               </div>
             </div>
-            <div className="flex gap-4 p-4 bg-emerald-50 border-l-4 border-emerald-500 rounded-r-sm">
-              <span className="material-symbols-outlined text-emerald-600">info</span>
+            <div className="flex gap-6 p-6 bg-emerald-500/5 border border-emerald-500/20 rounded-2xl group hover:bg-emerald-500/10 transition-all">
+              <div className="w-12 h-12 bg-emerald-500/20 rounded-xl flex items-center justify-center text-emerald-500 flex-shrink-0 border border-emerald-500/30">
+                <span className="material-symbols-outlined text-[24px]">info</span>
+              </div>
               <div>
-                <p className="text-body-sm font-bold text-on-surface">PIMS Islamabad capacity updated</p>
-                <p className="text-[11px] text-on-surface-variant">25 additional emergency beds have been cleared for admission.</p>
+                <p className="text-[13px] font-black text-white uppercase tracking-tight">PIMS Islamabad capacity updated</p>
+                <p className="text-[11px] text-slate-400 mt-1 leading-relaxed">25 additional emergency beds have been cleared and are now available for critical triage.</p>
               </div>
             </div>
           </div>

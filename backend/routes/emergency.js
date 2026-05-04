@@ -12,7 +12,7 @@ const authOptional = (req, res, next) => {
 };
 
 router.get('/my', auth, getMyReports);
-router.get('/stats', auth, authorize('emergency:read'), getStats);
+router.get('/stats', auth, authorize('emergency:read', 'reports:read'), getStats);
 router.get('/', auth, authorize('emergency:read'), getAllReports);
 router.post('/', authOptional, createReport); // Anyone can report
 router.get('/:id', auth, authorize('emergency:read'), getReportById);

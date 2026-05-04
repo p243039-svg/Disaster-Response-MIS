@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import API from '../../services/api';
 
-const FinanceApprovals = () => {
+const FinanceApprovals = ({ embedded = false }) => {
   const [requests, setRequests] = useState([]);
   const [comment, setComment] = useState({});
   const [loading, setLoading] = useState(true);
@@ -28,34 +28,35 @@ const FinanceApprovals = () => {
   };
 
   const statusBadge = (status) => {
-    if (status === 'Approved') return 'bg-emerald-50 text-emerald-700 border-emerald-200';
-    if (status === 'Rejected') return 'bg-red-50 text-red-700 border-red-200';
-    return 'bg-amber-50 text-amber-700 border-amber-200';
+    if (status === 'Approved') return 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20 shadow-lg shadow-emerald-500/5';
+    if (status === 'Rejected') return 'bg-red-500/10 text-red-400 border-red-500/20 shadow-lg shadow-red-500/5';
+    return 'bg-amber-500/10 text-amber-400 border-amber-500/20 shadow-lg shadow-amber-500/5';
   };
 
   if (loading) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-[60vh] gap-4">
-        <div className="w-12 h-12 border-4 border-slate-200 border-t-amber-500 rounded-full animate-spin"></div>
-        <p className="text-slate-500 font-medium animate-pulse">Loading Approval Requests...</p>
+      <div className="flex flex-col items-center justify-center min-h-[40vh] gap-4">
+        <div className="w-10 h-10 border-4 border-white/5 border-t-amber-500 rounded-full animate-spin"></div>
+        <p className="text-slate-500 font-bold uppercase tracking-widest text-[10px] animate-pulse">Scanning Authorization Stream...</p>
       </div>
     );
   }
 
   return (
-    <div className="space-y-8 max-w-[1200px] mx-auto w-full animate-in fade-in duration-500 py-6">
+    <div className={`space-y-8 max-w-[1600px] mx-auto w-full animate-in fade-in duration-500 ${embedded ? '' : 'py-6'}`}>
       
-      {/* Header */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center bg-slate-900 p-8 rounded-2xl shadow-xl relative overflow-hidden text-white">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-amber-500 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/2 opacity-20 pointer-events-none"></div>
-        <span className="material-symbols-outlined absolute left-0 bottom-0 text-[180px] text-white opacity-5 -translate-x-1/4 translate-y-1/4 pointer-events-none">gavel</span>
-        
-        <div className="relative z-10">
-          <p className="text-[10px] text-amber-400 font-bold uppercase tracking-widest mb-1">Authorization</p>
-          <h1 className="text-3xl font-black tracking-tight">Financial Approval Panel</h1>
-          <p className="text-slate-400 font-medium mt-1 text-lg">View & manage expense approval requests</p>
+      {!embedded && (
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-center bg-slate-900 p-8 rounded-2xl shadow-xl relative overflow-hidden text-white border border-white/5">
+          <div className="absolute top-0 right-0 w-96 h-96 bg-amber-500 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/2 opacity-20 pointer-events-none"></div>
+          <span className="material-symbols-outlined absolute left-0 bottom-0 text-[180px] text-white opacity-5 -translate-x-1/4 translate-y-1/4 pointer-events-none">gavel</span>
+          
+          <div className="relative z-10">
+            <p className="text-[10px] text-amber-400 font-bold uppercase tracking-widest mb-1">Authorization</p>
+            <h1 className="text-3xl font-black tracking-tight uppercase">Approval Panel</h1>
+            <p className="text-slate-400 font-medium mt-1 text-lg">View & manage expense approval requests</p>
+          </div>
         </div>
-      </div>
+      )}
 
       <div className="bg-gradient-to-r from-sky-50 to-white border border-sky-100 rounded-2xl p-5 flex items-center gap-4 shadow-sm animate-in zoom-in-95 duration-300">
         <div className="w-12 h-12 bg-sky-100 rounded-full flex items-center justify-center shrink-0 shadow-inner">

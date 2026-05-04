@@ -4,7 +4,7 @@ import { formatCurrency } from '../../utils/formatters';
 
 const THRESHOLD = 10000;
 
-const ExpensesTracker = () => {
+const ExpensesTracker = ({ embedded = false }) => {
   const [expenses, setExpenses] = useState([]);
   const [disasters, setDisasters] = useState([]);
   const [showForm, setShowForm] = useState(false);
@@ -59,31 +59,32 @@ const ExpensesTracker = () => {
 
   if (loading) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-[60vh] gap-4">
-        <div className="w-12 h-12 border-4 border-slate-200 border-t-red-500 rounded-full animate-spin"></div>
-        <p className="text-slate-500 font-medium animate-pulse">Loading Expenses...</p>
+      <div className="flex flex-col items-center justify-center min-h-[40vh] gap-4">
+        <div className="w-10 h-10 border-4 border-white/5 border-t-red-500 rounded-full animate-spin"></div>
+        <p className="text-slate-500 font-bold uppercase tracking-widest text-[10px] animate-pulse">Syncing Expenditure Ledger...</p>
       </div>
     );
   }
 
   return (
-    <div className="space-y-8 max-w-[1600px] mx-auto w-full animate-in fade-in duration-500 py-6">
+    <div className={`space-y-8 max-w-[1600px] mx-auto w-full animate-in fade-in duration-500 ${embedded ? '' : 'py-6'}`}>
       
-      {/* Header */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center bg-slate-900 p-8 rounded-2xl shadow-xl relative overflow-hidden text-white">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-red-500 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/2 opacity-20 pointer-events-none"></div>
-        <span className="material-symbols-outlined absolute left-0 bottom-0 text-[180px] text-white opacity-5 -translate-x-1/4 translate-y-1/4 pointer-events-none">receipt_long</span>
-        
-        <div className="relative z-10">
-          <p className="text-[10px] text-red-400 font-bold uppercase tracking-widest mb-1">Financial Operations</p>
-          <h1 className="text-3xl font-black tracking-tight">Expenses Tracker</h1>
-          <p className="text-slate-400 font-medium mt-1 text-lg">Monitor & log all operational expenditures</p>
+      {!embedded && (
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-center bg-slate-900 p-8 rounded-2xl shadow-xl relative overflow-hidden text-white border border-white/5">
+          <div className="absolute top-0 right-0 w-96 h-96 bg-red-500 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/2 opacity-20 pointer-events-none"></div>
+          <span className="material-symbols-outlined absolute left-0 bottom-0 text-[180px] text-white opacity-5 -translate-x-1/4 translate-y-1/4 pointer-events-none">receipt_long</span>
+          
+          <div className="relative z-10">
+            <p className="text-[10px] text-red-400 font-bold uppercase tracking-widest mb-1">Financial Operations</p>
+            <h1 className="text-3xl font-black tracking-tight uppercase">Expenses Tracker</h1>
+            <p className="text-slate-400 font-medium mt-1 text-lg">Monitor & log all operational expenditures</p>
+          </div>
+          
+          <button onClick={() => setShowForm(true)} className="flex items-center gap-2 px-6 py-3 bg-red-600 hover:bg-red-700 text-white font-black tracking-widest uppercase text-xs rounded-xl transition-all shadow-lg hover:-translate-y-0.5 mt-6 md:mt-0 relative z-10">
+            <span className="material-symbols-outlined text-[20px]">add</span> LOG EXPENSE
+          </button>
         </div>
-        
-        <button onClick={() => setShowForm(true)} className="flex items-center gap-2 px-6 py-3 bg-red-600 hover:bg-red-700 text-white font-black tracking-widest uppercase text-xs rounded-xl transition-all shadow-lg hover:-translate-y-0.5 mt-6 md:mt-0 relative z-10">
-          <span className="material-symbols-outlined text-[20px]">add</span> LOG EXPENSE
-        </button>
-      </div>
+      )}
 
       {/* Form Modal */}
       {showForm && (

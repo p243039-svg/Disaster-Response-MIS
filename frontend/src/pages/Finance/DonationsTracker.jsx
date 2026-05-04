@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import API from '../../services/api';
 import { formatCurrency } from '../../utils/formatters';
 
-const DonationsTracker = () => {
+const DonationsTracker = ({ embedded = false }) => {
   const [donations, setDonations] = useState([]);
   const [disasters, setDisasters] = useState([]);
   const [showForm, setShowForm] = useState(false);
@@ -62,36 +62,37 @@ const DonationsTracker = () => {
 
   if (loading) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-[60vh] gap-4">
-        <div className="w-12 h-12 border-4 border-slate-200 border-t-emerald-500 rounded-full animate-spin"></div>
-        <p className="text-slate-500 font-medium animate-pulse">Loading Donations...</p>
+      <div className="flex flex-col items-center justify-center min-h-[40vh] gap-4">
+        <div className="w-10 h-10 border-4 border-white/5 border-t-emerald-500 rounded-full animate-spin"></div>
+        <p className="text-slate-500 font-bold uppercase tracking-widest text-[10px] animate-pulse">Syncing Contributions...</p>
       </div>
     );
   }
 
   return (
-    <div className="space-y-8 max-w-[1600px] mx-auto w-full animate-in fade-in duration-500 py-6">
+    <div className={`space-y-8 max-w-[1600px] mx-auto w-full animate-in fade-in duration-500 ${embedded ? '' : 'py-6'}`}>
       
-      {/* Header */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center bg-slate-900 p-8 rounded-2xl shadow-xl relative overflow-hidden text-white">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-emerald-500 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/2 opacity-20 pointer-events-none"></div>
-        <span className="material-symbols-outlined absolute left-0 bottom-0 text-[180px] text-white opacity-5 -translate-x-1/4 translate-y-1/4 pointer-events-none">volunteer_activism</span>
-        
-        <div className="relative z-10">
-          <p className="text-[10px] text-emerald-400 font-bold uppercase tracking-widest mb-1">Financial Operations</p>
-          <h1 className="text-3xl font-black tracking-tight">Donations Tracker</h1>
-          <p className="text-slate-400 font-medium mt-1 text-lg">Log & manage all incoming contributions</p>
+      {!embedded && (
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-center bg-slate-900 p-8 rounded-2xl shadow-xl relative overflow-hidden text-white">
+          <div className="absolute top-0 right-0 w-96 h-96 bg-emerald-500 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/2 opacity-20 pointer-events-none"></div>
+          <span className="material-symbols-outlined absolute left-0 bottom-0 text-[180px] text-white opacity-5 -translate-x-1/4 translate-y-1/4 pointer-events-none">volunteer_activism</span>
+          
+          <div className="relative z-10">
+            <p className="text-[10px] text-emerald-400 font-bold uppercase tracking-widest mb-1">Financial Operations</p>
+            <h1 className="text-3xl font-black tracking-tight">Donations Tracker</h1>
+            <p className="text-slate-400 font-medium mt-1 text-lg">Log & manage all incoming contributions</p>
+          </div>
+          
+          <div className="flex gap-4 mt-6 md:mt-0 relative z-10">
+            <button onClick={exportCSV} className="flex items-center gap-2 px-6 py-3 bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-xs uppercase tracking-widest rounded-xl transition-all backdrop-blur-sm hover:-translate-y-0.5">
+              <span className="material-symbols-outlined text-[20px]">download</span> EXPORT CSV
+            </button>
+            <button onClick={() => setShowForm(true)} className="flex items-center gap-2 px-6 py-3 bg-emerald-500 hover:bg-emerald-600 text-slate-900 font-black tracking-widest uppercase text-xs rounded-xl transition-all shadow-lg hover:-translate-y-0.5">
+              <span className="material-symbols-outlined text-[20px]">add</span> ADD DONATION
+            </button>
+          </div>
         </div>
-        
-        <div className="flex gap-4 mt-6 md:mt-0 relative z-10">
-          <button onClick={exportCSV} className="flex items-center gap-2 px-6 py-3 bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-xs uppercase tracking-widest rounded-xl transition-all backdrop-blur-sm hover:-translate-y-0.5">
-            <span className="material-symbols-outlined text-[20px]">download</span> EXPORT CSV
-          </button>
-          <button onClick={() => setShowForm(true)} className="flex items-center gap-2 px-6 py-3 bg-emerald-500 hover:bg-emerald-600 text-slate-900 font-black tracking-widest uppercase text-xs rounded-xl transition-all shadow-lg hover:-translate-y-0.5">
-            <span className="material-symbols-outlined text-[20px]">add</span> ADD DONATION
-          </button>
-        </div>
-      </div>
+      )}
 
       {/* Running Total Banner */}
       <div className="bg-gradient-to-r from-emerald-50 to-white border border-emerald-200 rounded-2xl p-6 flex items-center gap-6 shadow-sm">

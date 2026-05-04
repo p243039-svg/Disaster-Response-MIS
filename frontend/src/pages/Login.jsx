@@ -128,7 +128,8 @@ const Login = () => {
 
       {/* RIGHT PANEL — Login Form */}
       <div className="flex-1 flex flex-col items-center justify-center p-8 relative">
-        <div className="w-full max-w-md">
+        <div className="w-full max-w-md bg-slate-900/40 border border-white/5 rounded-[2.5rem] p-10 shadow-[0_20px_50px_rgba(0,0,0,0.5)] backdrop-blur-xl relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-40 h-40 bg-blue-600/10 rounded-full blur-[80px] -translate-y-1/2 translate-x-1/2"></div>
 
           {!forgotMode ? (
             <>

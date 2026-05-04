@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import API from '../../services/api';
 import { formatCurrency } from '../../utils/formatters';
 
-const BudgetPerEvent = () => {
+const BudgetPerEvent = ({ embedded = false }) => {
   const [disasters, setDisasters] = useState([]);
   const [selected, setSelected] = useState('');
   const [budget, setBudget] = useState(null);
@@ -38,12 +38,19 @@ const BudgetPerEvent = () => {
 
   const earmarkedDonations = donations.filter(d => d.disaster_id == selected).reduce((s, d) => s + Number(d.amount), 0);
 
-  if (!budget && !loading) return (
-    <div className="flex flex-col items-center justify-center min-h-[60vh] gap-4">
-      <div className="w-20 h-20 bg-slate-100 rounded-full flex items-center justify-center mb-2">
-        <span className="material-symbols-outlined text-[48px] text-slate-300">event_busy</span>
+  if (loading) return (
+    <div className="flex flex-col items-center justify-center min-h-[40vh] gap-4">
+      <div className="w-10 h-10 border-4 border-white/5 border-t-sky-500 rounded-full animate-spin"></div>
+      <p className="text-slate-500 font-bold uppercase tracking-widest text-[10px] animate-pulse">Syncing Budget Allocation...</p>
+    </div>
+  );
+
+  if (!budget) return (
+    <div className="flex flex-col items-center justify-center min-h-[40vh] gap-4">
+      <div className="w-20 h-20 bg-white/5 border border-white/10 rounded-full flex items-center justify-center mb-2">
+        <span className="material-symbols-outlined text-[48px] text-slate-500">event_busy</span>
       </div>
-      <h3 className="text-xl font-bold text-slate-700 tracking-tight">No Active Budgets</h3>
+      <h3 className="text-xl font-bold text-white tracking-tight">No Active Budgets</h3>
       <p className="text-slate-500 font-medium">Select a disaster event to view its financial allocation.</p>
     </div>
   );
@@ -53,29 +60,32 @@ const BudgetPerEvent = () => {
   const net = budget ? earmarkedDonations - Number(budget.total_spent) : 0;
 
   return (
-    <div className="space-y-8 max-w-[1200px] mx-auto w-full animate-in fade-in duration-500 py-6">
+    <div className={`space-y-8 max-w-[1600px] mx-auto w-full animate-in fade-in duration-500 ${embedded ? '' : 'py-6'}`}>
       
-      {/* Header */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center bg-slate-900 p-8 rounded-2xl shadow-xl relative overflow-hidden text-white">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-sky-500 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/2 opacity-20 pointer-events-none"></div>
-        <span className="material-symbols-outlined absolute left-0 bottom-0 text-[180px] text-white opacity-5 -translate-x-1/4 translate-y-1/4 pointer-events-none">pie_chart</span>
-        
-        <div className="relative z-10">
-          <p className="text-[10px] text-sky-400 font-bold uppercase tracking-widest mb-1">Financial Analysis</p>
-          <h1 className="text-3xl font-black tracking-tight">Budget per Disaster Event</h1>
-          <p className="text-slate-400 font-medium mt-1 text-lg">Allocation and spend tracking by event</p>
-        </div>
-        
-        <div className="mt-6 md:mt-0 relative z-10 min-w-[280px]">
-          <label className="block text-[11px] font-bold uppercase tracking-widest text-slate-400 mb-2">Select Event Context</label>
-          <div className="relative">
-            <span className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-500">public</span>
-            <select className="w-full bg-white/10 border border-white/20 text-white placeholder-slate-400 rounded-xl pl-12 pr-4 py-3.5 text-sm font-bold focus:outline-none focus:border-sky-500 transition-all appearance-none cursor-pointer" value={selected} onChange={e => setSelected(e.target.value)}>
-              {disasters.map(d => <option key={d.disaster_id} value={d.disaster_id} className="text-slate-800">{d.name}</option>)}
-            </select>
-            <span className="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">expand_more</span>
+      {!embedded && (
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-center bg-slate-900 p-8 rounded-2xl shadow-xl relative overflow-hidden text-white border border-white/5">
+          <div className="absolute top-0 right-0 w-96 h-96 bg-sky-500 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/2 opacity-20 pointer-events-none"></div>
+          <span className="material-symbols-outlined absolute left-0 bottom-0 text-[180px] text-white opacity-5 -translate-x-1/4 translate-y-1/4 pointer-events-none">pie_chart</span>
+          
+          <div className="relative z-10">
+            <p className="text-[10px] text-sky-400 font-bold uppercase tracking-widest mb-1">Financial Analysis</p>
+            <h1 className="text-3xl font-black tracking-tight uppercase">Budget per Disaster</h1>
+            <p className="text-slate-400 font-medium mt-1 text-lg">Allocation and spend tracking by event</p>
           </div>
         </div>
+      )}
+
+      {/* Selector Control */}
+      <div className="bg-slate-900/40 border border-white/5 p-6 rounded-[2rem] flex flex-col md:flex-row items-center gap-6 backdrop-blur-md">
+          <div className="w-14 h-14 bg-sky-600/10 rounded-2xl flex items-center justify-center border border-sky-500/20 shrink-0">
+             <span className="material-symbols-outlined text-3xl text-sky-400">public</span>
+          </div>
+          <div className="flex-1 w-full">
+             <label className="block text-[11px] font-black uppercase tracking-[0.2em] text-slate-500 mb-2">Operational Event Context</label>
+             <select className="w-full bg-black/40 border border-white/10 text-white rounded-2xl px-6 py-3.5 text-sm font-bold focus:outline-none focus:border-sky-500 transition-all cursor-pointer" value={selected} onChange={e => setSelected(e.target.value)}>
+                {disasters.map(d => <option key={d.disaster_id} value={d.disaster_id} className="bg-slate-900 text-white">{d.name}</option>)}
+             </select>
+          </div>
       </div>
 
       {loading ? (

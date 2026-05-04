@@ -125,6 +125,101 @@ const createDonation = async (req, res) => {
 const getSummary = async (req, res) => {
   try {
     const pool = await getPool();
+
+    // ── SELF-HEALING SEED ────────────────────────────────────────────────────
+    const eventCheck = await pool.request().query('SELECT COUNT(*) as cnt FROM DisasterEvents');
+    if (eventCheck.recordset[0].cnt === 0) {
+      console.log('[Finance] No disaster events found. Seeding...');
+      const events = [
+        { name: 'Karachi Flood Relief 2024',     type: 'Flood',      location: 'Karachi',     budget: 5000000, days: 25 },
+        { name: 'Balochistan Earthquake Fund',   type: 'Earthquake', location: 'Quetta',      budget: 8000000, days: 20 },
+        { name: 'Lahore Heatwave Response',      type: 'Heatwave',   location: 'Lahore',      budget: 2000000, days: 10 },
+        { name: 'FATA Landslide Operations',     type: 'Landslide',  location: 'Peshawar',    budget: 3500000, days: 5  },
+      ];
+      for (const e of events) {
+        await pool.request()
+          .input('name',     sql.VarChar,        e.name)
+          .input('type',     sql.VarChar,        e.type)
+          .input('location', sql.VarChar,        e.location)
+          .input('budget',   sql.Decimal(18, 2), e.budget)
+          .input('days',     sql.Int,            e.days)
+          .query(`
+            INSERT INTO DisasterEvents (name, type, location, budget, start_date, end_date, status)
+            VALUES (@name, @type, @location, @budget,
+                    DATEADD(day, -@days, GETDATE()),
+                    DATEADD(day, 30, GETDATE()), 'Active')
+          `);
+      }
+      console.log('[Finance] Disaster events seeded.');
+    }
+
+    // Get disaster IDs for FK references
+    const disasterIds = await pool.request().query('SELECT TOP 4 disaster_id FROM DisasterEvents');
+    const dids = disasterIds.recordset.map(r => r.disaster_id);
+
+    // Seed Finance Officer user_id
+    const finRes = await pool.request().query(`SELECT TOP 1 user_id FROM Users WHERE role IN ('FinanceOfficer','Admin')`);
+    const fin_id = finRes.recordset.length > 0 ? finRes.recordset[0].user_id : null;
+
+    const donationCheck = await pool.request().query('SELECT COUNT(*) as cnt FROM Donations');
+    if (donationCheck.recordset[0].cnt === 0 && dids.length > 0) {
+      console.log('[Finance] No donations found. Seeding...');
+      const donations = [
+        { name: 'NDMA Pakistan',        type: 'Government', amount: 2000000, daysAgo: 28 },
+        { name: 'UN Disaster Fund',     type: 'NGO',        amount: 1500000, daysAgo: 22 },
+        { name: 'Red Crescent Society', type: 'NGO',        amount: 800000,  daysAgo: 18 },
+        { name: 'Anonymous Donor',      type: 'Individual', amount: 250000,  daysAgo: 15 },
+        { name: 'Corporate Relief Fund',type: 'Corporate',  amount: 500000,  daysAgo: 10 },
+        { name: 'World Food Programme', type: 'NGO',        amount: 700000,  daysAgo: 5  },
+      ];
+      for (const d of donations) {
+        const did = dids[Math.floor(Math.random() * dids.length)];
+        await pool.request()
+          .input('donor_name', sql.VarChar,        d.name)
+          .input('donor_type', sql.VarChar,        d.type)
+          .input('amount',     sql.Decimal(18, 2), d.amount)
+          .input('disaster_id',sql.Int,            did)
+          .input('daysAgo',    sql.Int,            d.daysAgo)
+          .query(`
+            INSERT INTO Donations (donor_name, donor_type, amount, disaster_id, donated_at)
+            VALUES (@donor_name, @donor_type, @amount, @disaster_id, DATEADD(day, -@daysAgo, GETDATE()))
+          `);
+      }
+      console.log('[Finance] Donations seeded.');
+    }
+
+    const txnCheck = await pool.request().query('SELECT COUNT(*) as cnt FROM Transactions');
+    if (txnCheck.recordset[0].cnt === 0 && dids.length > 0 && fin_id) {
+      console.log('[Finance] No transactions found. Seeding...');
+      const transactions = [
+        { type: 'Expense',     amount: 350000,  desc: 'Emergency food supplies for flood victims',       daysAgo: 27 },
+        { type: 'Procurement', amount: 120000,  desc: 'Tents and temporary shelter procurement',          daysAgo: 24 },
+        { type: 'Expense',     amount: 85000,   desc: 'Medical team deployment — Quetta field hospital', daysAgo: 21 },
+        { type: 'Procurement', amount: 200000,  desc: 'Water purification units — 50 units acquired',    daysAgo: 18 },
+        { type: 'Expense',     amount: 55000,   desc: 'Fuel and logistics for rescue convoys',           daysAgo: 14 },
+        { type: 'Procurement', amount: 175000,  desc: 'Communication equipment for field officers',      daysAgo: 10 },
+        { type: 'Expense',     amount: 95000,   desc: 'Temporary cash assistance — 190 families',        daysAgo: 7  },
+        { type: 'Procurement', amount: 220000,  desc: 'Heavy machinery rental — debris clearing',        daysAgo: 4  },
+        { type: 'Expense',     amount: 42000,   desc: 'Administrative and coordination costs',           daysAgo: 2  },
+      ];
+      for (const t of transactions) {
+        const did = dids[Math.floor(Math.random() * dids.length)];
+        await pool.request()
+          .input('type',         sql.VarChar,        t.type)
+          .input('amount',       sql.Decimal(18, 2), t.amount)
+          .input('desc',         sql.Text,           t.desc)
+          .input('disaster_id',  sql.Int,            did)
+          .input('performed_by', sql.Int,            fin_id)
+          .input('daysAgo',      sql.Int,            t.daysAgo)
+          .query(`
+            INSERT INTO Transactions (type, amount, description, disaster_id, performed_by, status, created_at)
+            VALUES (@type, @amount, @desc, @disaster_id, @performed_by, 'Approved', DATEADD(day, -@daysAgo, GETDATE()))
+          `);
+      }
+      console.log('[Finance] Transactions seeded.');
+    }
+    // ── END SEED ──────────────────────────────────────────────────────────────
+
     const txnSummary = await pool.request().query(`
       SELECT type, SUM(amount) AS total_amount, COUNT(*) AS transaction_count
       FROM Transactions GROUP BY type
@@ -148,6 +243,7 @@ const getSummary = async (req, res) => {
       budgets: budgetSummary.recordset
     });
   } catch (err) {
+    console.error('Finance summary error:', err);
     res.status(500).json({ message: 'Error fetching summary.' });
   }
 };

@@ -544,6 +544,8 @@ INSERT INTO RescueTeams (team_name, team_type, current_location) VALUES
 INSERT INTO Warehouses (name, location, manager_id) VALUES
 ('Central Warehouse', 'Lahore',    4),
 ('South Warehouse',   'Karachi',   4),
+('West Warehouse',   'Haripur',   4),
+('East Warehouse',   'Taxila',   4),
 ('North Warehouse',   'Islamabad', 4);
 
 -- Insert Resources
@@ -604,3 +606,5 @@ GO
 
 SELECT * FROM USERS
 SELECT * FROM EmergencyReports
+SELECT * FROM AuditLogs
+SELECT * FROM Alerts

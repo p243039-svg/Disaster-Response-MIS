@@ -50,9 +50,9 @@ import DispatchedTracker from './pages/Warehouse/DispatchedTracker';
 import ProcurementForm from './pages/Warehouse/ProcurementForm';
 
 const AppLayout = ({ children }) => (
-  <div className="bg-slate-50 min-h-screen flex">
+  <div className="bg-[#07090e] min-h-screen flex text-white">
     <Sidebar />
-    <div className="main-content flex flex-col min-h-screen w-full lg:ml-[280px]">
+    <div className="main-content flex flex-col min-h-screen flex-1 lg:ml-72 transition-all duration-300 overflow-x-hidden">
       <Navbar />
       <main className="flex-1 p-4 md:p-6 lg:p-8">
         {children}
